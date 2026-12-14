@@ -1,0 +1,8 @@
+IMU delay by least squares (RMSE of the 100 ms angle change, IMU vs encoder delayed by L)
+joint  moves  samples   best delay [ms]  95% CI [ms]      RMSE at best   RMSE at 0 ms   RMSE at 30 ms   | gain fitted: best  k
+  J1      2     168         33.2        [ 28.3,  34.4]        0.092          0.365          0.098      |    33.2  1.005
+  J2      2     152         40.8        [ 38.9,  42.4]        0.273          0.413          0.286      |    39.8  1.075
+  J3      2     155         20.5        [ 18.9,  22.8]        0.126          0.195          0.145      |    20.5  1.001
+  J4      2     158         33.9        [ 30.1,  36.5]        0.109          0.268          0.112      |    33.8  0.993
+  J5      2     158         29.7        [ 26.7,  33.7]        0.194          0.474          0.194      |    29.8  0.965
+  all    10                     31.2        [ 27.9,  34.7]        0.178          0.358          0.179

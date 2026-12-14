@@ -1,0 +1,31 @@
+/home/jetson/NLC_Lab_Arm/ESP32/build/ino/cache/core/esp32-hal-periman.c.o: \
+ /home/jetson/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/esp32-hal-periman.c \
+ /home/jetson/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/esp32-hal-log.h \
+ /home/jetson/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/qio_qspi/include/sdkconfig.h \
+ /home/jetson/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_timer/include/esp_timer.h \
+ /home/jetson/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/newlib/platform_include/stdio.h \
+ /home/jetson/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_common/include/esp_err.h \
+ /home/jetson/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_common/include/esp_compiler.h \
+ /home/jetson/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_hw_support/include/esp_etm.h \
+ /home/jetson/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_rom/esp32/include/esp32/rom/ets_sys.h \
+ /home/jetson/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/log/include/esp_log.h \
+ /home/jetson/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_rom/include/esp_rom_sys.h \
+ /home/jetson/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/soc/esp32/include/soc/reset_reasons.h \
+ /home/jetson/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/soc/esp32/include/soc/soc_caps.h \
+ /home/jetson/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/log/include/esp_log_config.h \
+ /home/jetson/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/log/include/esp_log_level.h \
+ /home/jetson/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_common/include/esp_assert.h \
+ /home/jetson/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/log/include/esp_log_color.h \
+ /home/jetson/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/log/include/esp_log_buffer.h \
+ /home/jetson/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/log/include/esp_log_timestamp.h \
+ /home/jetson/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/log/include/esp_log_write.h \
+ /home/jetson/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/log/include/esp_log_format.h \
+ /home/jetson/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/log/include/esp_log_args.h \
+ /home/jetson/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_common/include/esp_macros.h \
+ /home/jetson/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_common/include/esp_assert.h \
+ /home/jetson/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/log/include/esp_log_attr.h \
+ /home/jetson/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_common/include/esp_attr.h \
+ /home/jetson/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/log/include/esp_private/log_attr.h \
+ /home/jetson/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/esp32-hal-periman.h \
+ /home/jetson/.arduino15/packages/esp32/hardware/esp32/3.3.12/cores/esp32/esp32-hal-ldo.h \
+ /home/jetson/.arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/esp_common/include/esp_bit_defs.h

@@ -1,0 +1,44 @@
+Blind test: 313 s, test filters had encoders only for the first 5 s; arm moving at speed 10.
+Reference = encoders. Moving = an encoder changed > 0.3 deg within 0.2 s (49 % of the blind time).
+error = filter angle - encoder angle [deg]. RMSE = sqrt(mean(error^2)). drift = slope of a straight-line fit of error vs time.
+
+== EKF + gyro
+  joint   RMSE   bias(mean)   std    p95|e|   max|e|   drift[deg/min]   RMSE moving  RMSE still
+  J1      2.00     -1.78      0.93    3.29     5.63     -0.424            2.03        1.98
+  J2      1.19     +0.10      1.19    2.69     5.03     -0.252            1.21        1.18
+  J3      1.10     +0.55      0.96    2.16     4.19     +0.397            1.12        1.08
+  J4      0.94     -0.15      0.93    1.85     3.73     -0.321            0.95        0.93
+  J5      2.27     +1.57      1.64    4.46     6.92     +0.031            2.22        2.31
+  all 5 joints RMSE 1.59 deg | end effector position error: RMSE 7.1 mm, median 2.6, p95 16.3, max 27.4 mm
+  RMSE per minute (all joints): 1.36  1.45  1.37  1.79  1.92   | end effector mm per minute: 8.1  5.8  7.6  6.0  8.2
+
+== EKF, no gyro
+  joint   RMSE   bias(mean)   std    p95|e|   max|e|   drift[deg/min]   RMSE moving  RMSE still
+  J1      2.04     -1.80      0.95    3.37     5.66     -0.440            2.06        2.02
+  J2      1.30     +0.62      1.14    3.04     5.45     -0.033            1.35        1.24
+  J3      1.02     -0.44      0.92    2.30     3.56     -0.016            1.29        0.65
+  J4      1.16     +0.66      0.95    2.21     3.62     +0.004            1.32        0.97
+  J5      2.29     +1.57      1.67    4.50     6.65     +0.039            2.22        2.36
+  all 5 joints RMSE 1.64 deg | end effector position error: RMSE 7.6 mm, median 3.1, p95 17.1, max 28.9 mm
+  RMSE per minute (all joints): 1.46  1.55  1.46  1.80  1.90   | end effector mm per minute: 8.2  6.1  8.0  6.6  9.1
+
+== ArmKF + gyro
+  joint   RMSE   bias(mean)   std    p95|e|   max|e|   drift[deg/min]   RMSE moving  RMSE still
+  J1      3.16     -2.75      1.56    5.18     7.08     -0.978            3.16        3.17
+  J2      3.35     -2.53      2.20    6.09     8.45     -1.243            3.32        3.38
+  J3      8.95     +7.58      4.76   15.47    17.99     +3.136            8.82        9.07
+  J4      8.33     -7.06      4.44   13.52    15.64     -2.929            8.20        8.46
+  J5      1.99     +1.06      1.68    3.50     5.00     -0.554            1.97        2.00
+  all 5 joints RMSE 5.91 deg | end effector position error: RMSE 9.4 mm, median 4.6, p95 19.5, max 28.8 mm
+  RMSE per minute (all joints): 1.63  2.74  5.07  6.88  9.10   | end effector mm per minute: 8.9  6.4  9.1  8.6  12.9
+
+== ArmKF, no gyro
+  joint   RMSE   bias(mean)   std    p95|e|   max|e|   drift[deg/min]   RMSE moving  RMSE still
+  J1      5.11     -4.24      2.85    9.01    11.21     -1.885            5.13        5.10
+  J2      2.48     -1.69      1.82    4.33     7.55     -0.966            2.49        2.47
+  J3      0.96     +0.03      0.96    2.04     3.69     +0.162            1.14        0.76
+  J4      2.49     -1.76      1.76    4.53     7.43     -0.942            2.35        2.62
+  J5      1.91     -1.49      1.20    3.79     5.26     -0.386            1.94        1.89
+  all 5 joints RMSE 2.93 deg | end effector position error: RMSE 12.7 mm, median 9.8, p95 22.9, max 32.2 mm
+  RMSE per minute (all joints): 1.14  1.59  2.36  3.35  4.50   | end effector mm per minute: 7.1  7.4  10.3  14.8  17.9
+

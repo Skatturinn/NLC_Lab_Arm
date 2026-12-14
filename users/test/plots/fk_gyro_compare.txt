@@ -1,0 +1,34 @@
+Jacobian check (analytic joint axes vs numeric derivative, 200 random poses, 1 deg residual): max diff 0.009 (per deg)
+logs/gyro_sweep_imuplus.csv: 13558 rows
+logs/gyro_sweep_calrestore.csv: 13571 rows
+logs/gyro_sweep_settled.csv: 13562 rows
+
+ArmKF, no gyro
+  1.000 s outage: rms 0.626  worst 4.444   J1..J5 0.505 0.729 0.678 0.689 0.489
+  3.000 s outage: rms 0.788  worst 4.978   J1..J5 0.469 0.872 0.965 0.905 0.613
+  5.000 s outage: rms 0.859  worst 8.201   J1..J5 0.467 0.785 1.076 1.134 0.639
+  still jitter 15.352 mdeg/step | IMU update time 1.791 us per packet | rejected 0
+
+ArmKF + gyro (current)
+  1.000 s outage: rms 0.523  worst 4.477   J1..J5 0.445 0.702 0.509 0.502 0.408
+  3.000 s outage: rms 0.681  worst 5.076   J1..J5 0.450 0.911 0.724 0.666 0.562
+  5.000 s outage: rms 0.707  worst 6.333   J1..J5 0.446 0.812 0.791 0.823 0.584
+  still jitter 13.976 mdeg/step | IMU update time 1.791 us per packet | rejected 0
+
+EKF, no gyro
+  1.000 s outage: rms 0.582  worst 3.762   J1..J5 0.416 0.631 0.749 0.649 0.376
+  3.000 s outage: rms 0.759  worst 4.658   J1..J5 0.468 0.771 1.033 0.890 0.459
+  5.000 s outage: rms 0.833  worst 7.723   J1..J5 0.462 0.685 1.125 1.111 0.534
+  still jitter 14.765 mdeg/step | IMU update time 2.534 us per packet | rejected 0
+
+EKF + gyro
+  1.000 s outage: rms 0.507  worst 3.707   J1..J5 0.408 0.628 0.599 0.500 0.337
+  3.000 s outage: rms 0.668  worst 3.907   J1..J5 0.464 0.753 0.866 0.709 0.444
+  5.000 s outage: rms 0.721  worst 6.768   J1..J5 0.460 0.657 0.933 0.904 0.520
+  still jitter 13.484 mdeg/step | IMU update time 2.534 us per packet | rejected 0
+
+UKF + gyro
+  1.000 s outage: rms 0.507  worst 3.707   J1..J5 0.408 0.628 0.599 0.500 0.337
+  3.000 s outage: rms 0.668  worst 3.907   J1..J5 0.464 0.753 0.866 0.709 0.444
+  5.000 s outage: rms 0.721  worst 6.770   J1..J5 0.460 0.657 0.933 0.904 0.520
+  still jitter 13.484 mdeg/step | IMU update time 15.013 us per packet | rejected 0

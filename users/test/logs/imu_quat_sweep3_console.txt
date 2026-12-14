@@ -1,0 +1,17 @@
+Using arm port /dev/serial/by-id/usb-1a86_USB_Serial-if00-port0 -> /dev/ttyUSB1
+Using IMU port /dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0 -> /dev/ttyUSB0
+Waiting for IO thread to fetch initial encoder data... Success!
+Dynamically tared IMUs to current encoder positions.
+RobotInterface successfully started dual-thread execution.
+going to 0 (speed 10). KEEP CLEAR OF THE ARM
+Dynamically tared IMUs to current encoder positions.
+
+=== phase 1: each joint J1..J5 to +30 and -30, twice ===
+  J1
+  J2
+  J3
+  J4
+  J5
+
+=== phase 2: combined poses ===
+done

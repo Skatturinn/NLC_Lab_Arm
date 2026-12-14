@@ -1,0 +1,120 @@
+--- serial_teleop_original.cpp	2026-12-14 03:23:12.812538703 -0500
++++ serial_teleop.cpp	2026-12-14 03:40:18.943532487 -0500
+@@ -14,6 +14,20 @@
+  *   [3] Speed  0 - 100 (PWM duty %)
+  *   [4] CRC-8  CRC-8 (poly 0x31, init 0x00) over bytes [0..3]
+  *
++ * ADDED 2026-12-14: wheel encoder counting + telemetry back to the Jetson (driving is unchanged).
++ * Telemetry packet, Pi -> Jetson, every 20 ms (59 bytes, all integers little-endian):
++ *   [0] 0xAA  [1] 0xCC  [2] seq (u8, +1 per packet)  [3..6] Pi time ms (u32)
++ *   [7..22]  quadrature count of the 4 encoder pin pairs (i32 x4): (5,6) (17,27) (20,21) (23,24)
++ *   [23..54] raw edge count of each of the 8 encoder pins (u32 x8), same order as ENCODER_PINS
++ *   [55] left PWM applied (i8, -100..100, after the ramp)  [56] right PWM applied (i8)
++ *   [57] status: bit0 watchdog timed out, bit1 braking   [58] CRC-8 over [0..57]
++ * Counts are running totals (a lost packet loses no distance). Pololu 37D encoders are A/B quadrature,
++ * 64 counts per MOTOR turn counting every edge of both channels; 37Dx70L 50:1 -> 3200 counts per wheel turn
++ * (6 in wheel: 0.15 mm per count). Up to ~10.7k edges/s per motor at the no-load 200 RPM.
++ * WIRING CHECK: encoder Vcc (blue) is 3.5-20 V and A/B swing 0..Vcc. With Vcc = 5 V the A/B lines must be
++ * brought down to 3.3 V (divider or level shifter) before the Pi pins, and the pull-ups set to PI_PUD_OFF.
++ * Raw edge counts are sent too, as a check (a pair with A edges but no B edges = a loose wire), and because
++ * which wheel each pin pair belongs to is not confirmed yet (spin one wheel by hand and see which counter moves).
+  * Build:
+  *     g++ -std=c++17 -O2 -Wall serial_teleop.cpp -o serial_teleop -lpigpio -lrt -lpthread
+  * Run:
+@@ -82,6 +96,52 @@
+ static constexpr unsigned BL_PWM = 13, BL_DIR = 22;
+ static constexpr unsigned ENCODER_PINS[] = {5, 6, 17, 27, 20, 21, 23, 24};
+ 
++// ADDED: encoder counting (pigpio alert callbacks, run in pigpio's thread; sampled every 5 us)
++static constexpr size_t NUM_ENC_PINS = sizeof(ENCODER_PINS) / sizeof(ENCODER_PINS[0]);
++static volatile uint32_t g_edges[NUM_ENC_PINS] = {};   // edges seen on each pin
++static volatile int32_t g_quad[NUM_ENC_PINS / 2] = {};  // quadrature count of each pin pair
++static volatile uint32_t g_quad_err[NUM_ENC_PINS / 2] = {};  // impossible transitions (both pins changed)
++static volatile uint8_t g_level[NUM_ENC_PINS] = {};
++static constexpr uint8_t TELEMETRY_HEADER_2 = 0xCC;
++static constexpr size_t TELEMETRY_SIZE = 59;
++static constexpr double TELEMETRY_DT = 0.02;  // s
++
++static void on_encoder_edge(int gpio, int level, uint32_t /*tick*/, void* user) {
++    if (level > 1) return;  // 2 = watchdog timeout, not an edge
++    const size_t i = reinterpret_cast<uintptr_t>(user);
++    const size_t pair = i / 2;
++    const uint8_t prev = static_cast<uint8_t>((g_level[2 * pair] << 1) | g_level[2 * pair + 1]);
++    g_level[i] = static_cast<uint8_t>(level);
++    const uint8_t cur = static_cast<uint8_t>((g_level[2 * pair] << 1) | g_level[2 * pair + 1]);
++    static const int8_t step[16] = {0, -1, 1, 0, 1, 0, 0, -1, -1, 0, 0, 1, 0, 1, -1, 0};
++    const int8_t d = step[(prev << 2) | cur];
++    if (d == 0 && prev != cur) g_quad_err[pair] = g_quad_err[pair] + 1;
++    g_quad[pair] = g_quad[pair] + d;
++    g_edges[i] = g_edges[i] + 1;
++    (void)gpio;
++}
++
++static void put_u32(uint8_t* p, uint32_t v) { for (int k = 0; k < 4; ++k) p[k] = static_cast<uint8_t>(v >> (8 * k)); }
++
++static void send_telemetry(int fd, uint8_t seq, double left_cmd, double right_cmd, bool timed_out, bool braking) {
++    uint8_t p[TELEMETRY_SIZE];
++    p[0] = HEADER_1; p[1] = TELEMETRY_HEADER_2; p[2] = seq;
++    put_u32(p + 3, gpioTick() / 1000);  // ms since pigpio start (wraps after ~71 min of us ticks: use differences)
++    for (size_t k = 0; k < NUM_ENC_PINS / 2; ++k) put_u32(p + 7 + 4 * k, static_cast<uint32_t>(g_quad[k]));
++    for (size_t k = 0; k < NUM_ENC_PINS; ++k) put_u32(p + 23 + 4 * k, g_edges[k]);
++    p[55] = static_cast<uint8_t>(static_cast<int8_t>(std::lround(left_cmd)));
++    p[56] = static_cast<uint8_t>(static_cast<int8_t>(std::lround(right_cmd)));
++    p[57] = static_cast<uint8_t>((timed_out ? 0x01 : 0) | (braking ? 0x02 : 0));
++    p[58] = 0;  // filled below
++    uint8_t crc = 0x00;  // same CRC-8 as compute_crc8 (defined below)
++    for (size_t i = 0; i < TELEMETRY_SIZE - 1; ++i) {
++        crc ^= p[i];
++        for (int bit = 0; bit < 8; ++bit) crc = (crc & 0x80) ? static_cast<uint8_t>((crc << 1) ^ 0x31) : static_cast<uint8_t>(crc << 1);
++    }
++    p[TELEMETRY_SIZE - 1] = crc;
++    if (write(fd, p, TELEMETRY_SIZE) < 0 && errno != EAGAIN) { /* the Jetson is not reading: drop it */ }
++}
++
+ static const double NEVER = -std::numeric_limits<double>::infinity();
+ static volatile std::sig_atomic_t g_stop = 0;
+ static void on_signal(int) { g_stop = 1; }
+@@ -178,9 +238,12 @@
+ 
+ static std::vector<Motor> setup_gpio() {
+     std::printf("\nSetting up GPIO...\n");
+-    for (unsigned pin : ENCODER_PINS) {
++    for (size_t i = 0; i < NUM_ENC_PINS; ++i) {
++        const unsigned pin = ENCODER_PINS[i];
+         gpioSetMode(pin, PI_INPUT);
+         gpioSetPullUpDown(pin, PI_PUD_UP);
++        g_level[i] = static_cast<uint8_t>(gpioRead(pin));                                       // ADDED
++        gpioSetAlertFuncEx(pin, on_encoder_edge, reinterpret_cast<void*>(static_cast<uintptr_t>(i)));  // ADDED
+     }
+     std::vector<Motor> motors;
+     motors.emplace_back("BACK RIGHT", BR_PWM, BR_DIR, 'R');
+@@ -258,6 +321,8 @@
+     double right_cmd = 0.0;
+     double prev = now_seconds();
+     bool was_timed_out = false;
++    double last_tx = prev;  // ADDED
++    uint8_t tx_seq = 0;     // ADDED
+ 
+     while (!g_stop) {
+         fd_set rfds;
+@@ -377,6 +442,12 @@
+         for (auto& m : motors) {
+             m.set_signed(m.side() == 'L' ? left_cmd : right_cmd);
+         }
++
++        // ADDED: telemetry every 20 ms
++        if (now - last_tx >= TELEMETRY_DT) {
++            last_tx = now;
++            send_telemetry(serial_fd, tx_seq++, left_cmd, right_cmd, timed_out, braking);
++        }
+     }
+ }
+ 
+@@ -422,6 +493,7 @@
+     }
+ 
+     if (serial_fd >= 0) close(serial_fd);
++    for (unsigned pin : ENCODER_PINS) if (gpio_ready) gpioSetAlertFuncEx(pin, nullptr, nullptr);  // ADDED
+     for (auto& m : motors) m.cleanup();
+     if (gpio_ready) gpioTerminate();
+ 

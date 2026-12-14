@@ -1,0 +1,53 @@
+Using arm port /dev/serial/by-id/usb-1a86_USB_Serial-if00-port0 -> /dev/ttyUSB0
+Using IMU port /dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0 -> /dev/ttyUSB1
+Waiting for IO thread to fetch initial encoder data... Success!
+IMU calibration sweep: 12 poses at speed 10, until the wrist and forearm magnetometers reach 3 (max 5 passes). KEEP CLEAR OF THE ARM.
+  IMU calibration before (sys/gyro/accel/mag, 0-3):  ARM 3/3/3/0  WRIST 0/3/3/0  BASE 0/3/0/0  FOREARM 0/3/3/0
+  Pose not reached within 30 s, continuing.
+  Pose not reached within 30 s, continuing.
+  pass 1: WRIST mag 1, FOREARM mag 1
+  Pose not reached within 30 s, continuing.
+  Pose not reached within 30 s, continuing.
+  pass 2: WRIST mag 1, FOREARM mag 1
+  Pose not reached within 30 s, continuing.
+  Pose not reached within 30 s, continuing.
+  pass 3: WRIST mag 1, FOREARM mag 1
+  Pose not reached within 30 s, continuing.
+  Pose not reached within 30 s, continuing.
+  pass 4: WRIST mag 1, FOREARM mag 1
+  Pose not reached within 30 s, continuing.
+  Pose not reached within 30 s, continuing.
+  pass 5: WRIST mag 0, FOREARM mag 1
+IMU WARNING: magnetometer calibration did not reach 3 after 5 passes (WRIST 0, FOREARM 1). IMU J3-J5 may drift.
+  IMU calibration after (sys/gyro/accel/mag, 0-3):  ARM 3/3/3/1  WRIST 0/3/3/0  BASE 0/3/0/0  FOREARM 0/3/3/1
+Dynamically tared IMUs to current encoder positions.
+RobotInterface successfully started dual-thread execution.
+
+=== QUIET: please do not touch the table (60 s) ===
+  quiet  60 s left
+  quiet  50 s left
+  quiet  40 s left
+  quiet  30 s left
+  quiet  20 s left
+  quiet  10 s left
+
+=== NOW TAP / TYPE / WRITE ON THE TABLE, like normal use (60 s) ===
+  TAP  60 s left
+  TAP  50 s left
+  TAP  40 s left
+  TAP  30 s left
+  TAP  20 s left
+  TAP  10 s left
+
+=== STOP: quiet again (30 s) ===
+  quiet  30 s left
+  quiet  20 s left
+  quiet  10 s left
+
+=== 5 rounds: one pose, back to 0, 10 s still. KEEP CLEAR OF THE ARM ===
+  round 1 at home, IMU - encoder:  -1.65   0.28  -0.54   0.46   0.46
+  round 2 at home, IMU - encoder:  -1.45   0.29  -0.56   0.40   0.59
+  round 3 at home, IMU - encoder:  -1.78  -0.06  -0.15   0.10   0.94
+  round 4 at home, IMU - encoder:  -1.98   0.16  -0.31  -0.04   1.21
+  round 5 at home, IMU - encoder:  -2.07  -0.25   0.26  -0.33   1.20
+done

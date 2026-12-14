@@ -1,0 +1,9 @@
+{
+  "additionalFiles": "",
+  "compiler.optimization_flags": "-Os",
+  "customBuildProperties": "",
+  "fqbn": "esp32:esp32:esp32",
+  "hardwareFolders": "/home/jetson/.arduino15/packages/esp32/hardware/esp32/3.3.12,/home/jetson/.arduino15/packages/esp32/hardware/esp32/3.3.12",
+  "otherLibrariesFolders": "/home/jetson/Arduino/libraries",
+  "sketchLocation": "/home/jetson/NLC_Lab_Arm/ESP32/build/ino/sketch/ESP32_3IMU"
+}

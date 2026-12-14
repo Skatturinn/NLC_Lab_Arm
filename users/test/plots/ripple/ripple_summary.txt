@@ -1,0 +1,20 @@
+J1 ramp up   encoder: mean error -1.19, ripple std 0.270, p-p 1.16 deg; largest periodic part 0.027 deg at period 0.74 deg
+J1 ramp down encoder: mean error +1.31, ripple std 0.266, p-p 1.18 deg; largest periodic part 0.082 deg at period 0.97 deg
+J1 ramp up   EKF link: mean error -1.15, ripple std 0.351, p-p 1.67 deg
+J1 ramp down EKF link: mean error +1.27, ripple std 0.327, p-p 1.50 deg
+J2 ramp up   encoder: mean error -1.23, ripple std 0.593, p-p 2.64 deg; largest periodic part 0.005 deg at period 0.75 deg
+J2 ramp down encoder: mean error +0.82, ripple std 0.599, p-p 2.55 deg; largest periodic part 0.400 deg at period 56.00 deg
+J2 ramp up   EKF link: mean error -1.23, ripple std 0.602, p-p 2.79 deg
+J2 ramp down EKF link: mean error +0.83, ripple std 0.606, p-p 2.66 deg
+J3 ramp up   encoder: mean error -1.21, ripple std 0.283, p-p 1.34 deg; largest periodic part 0.023 deg at period 0.75 deg
+J3 ramp down encoder: mean error +0.78, ripple std 0.185, p-p 1.08 deg; largest periodic part 0.001 deg at period 0.53 deg
+J3 ramp up   EKF link: mean error -1.20, ripple std 0.292, p-p 1.45 deg
+J3 ramp down EKF link: mean error +0.77, ripple std 0.197, p-p 1.16 deg
+J4 ramp up   encoder: mean error -1.96, ripple std 0.359, p-p 1.58 deg; largest periodic part 0.005 deg at period 0.75 deg
+J4 ramp down encoder: mean error -0.45, ripple std 0.243, p-p 1.18 deg; largest periodic part 0.003 deg at period 0.20 deg
+J4 ramp up   EKF link: mean error -2.01, ripple std 0.362, p-p 1.62 deg
+J4 ramp down EKF link: mean error -0.38, ripple std 0.238, p-p 1.16 deg
+J5 ramp up   encoder: mean error -0.91, ripple std 0.162, p-p 1.02 deg; largest periodic part 0.022 deg at period 1.44 deg
+J5 ramp down encoder: mean error +1.17, ripple std 0.146, p-p 0.77 deg; largest periodic part 0.002 deg at period 0.20 deg
+J5 ramp up   EKF link: mean error -0.87, ripple std 0.178, p-p 1.24 deg
+J5 ramp down EKF link: mean error +1.13, ripple std 0.146, p-p 0.78 deg

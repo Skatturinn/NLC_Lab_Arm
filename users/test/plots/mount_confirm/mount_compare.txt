@@ -1,0 +1,28 @@
+imu_quat_sweep2.csv: 49 held poses, same raw data, tare at the first home pose like the live code.
+
+rms over held poses [deg]          x (tilt across)    y (along joint axes)    z (heading)     total
+  arm   nominal                    0.53               1.42                0.70         1.67
+  arm   measured                   0.38               1.38                0.47         1.50
+  fore  nominal                    0.65               1.53                0.98         1.93
+  fore  measured                   0.42               1.50                0.54         1.64
+  wrist nominal                    1.26               1.43                1.30         2.31
+  wrist measured                   0.50               1.40                0.74         1.66
+
+IMU joint angle - encoder, rms over held poses [deg]   J1     J2     J3     J4     J5
+  nominal                                           0.69   1.48   0.28   0.56   0.69
+  measured                                          0.46   1.44   0.28   0.34   0.61
+  (max |.|)
+  nominal                                           1.96   3.89   0.68   2.23   1.69
+  measured                                          0.89   3.47   0.78   0.88   2.11
+
+Flip test: forearm / wrist error components at single-joint +-30 poses [deg] (x, y, z)
+  J1 +30 (2) | nomi fore -0.52 -1.27 +0.29  wrist -0.32 -0.72 +0.12 | meas fore -0.65 +0.34 +0.31  wrist -1.09 -0.20 +0.10
+  J1 -30 (2) | nomi fore +1.64 +1.29 -0.08  wrist +0.80 +0.80 +0.34 | meas fore +0.96 -0.23 -0.14  wrist +1.21 -0.04 +0.34
+  J2 +30 (3) | nomi fore +1.10 -3.47 -1.77  wrist -1.96 -3.10 -2.09 | meas fore +0.15 -3.59 -0.05  wrist -0.29 -3.26 -0.67
+  J2 -30 (2) | nomi fore +0.11 +0.79 +1.81  wrist +2.46 +1.16 +0.84 | meas fore +0.02 +0.78 +0.08  wrist +0.61 +1.24 +0.54
+  J3 +30 (3) | nomi fore +0.91 -1.73 -1.21  wrist -1.92 -1.84 -1.57 | meas fore +0.04 -1.82 +0.41  wrist -0.36 -1.98 -0.27
+  J3 -30 (2) | nomi fore +0.07 +0.26 +0.85  wrist +2.28 +0.03 -0.01 | meas fore -0.02 +0.20 -0.84  wrist +0.54 +0.10 -0.30
+  J4 +30 (2) | nomi fore +0.13 -0.23 -0.42  wrist -1.65 +0.27 -1.68 | meas fore +0.11 -0.32 -0.40  wrist -0.21 +0.14 -0.51
+  J4 -30 (2) | nomi fore +0.33 +0.21 -0.46  wrist +1.95 -0.46 -0.03 | meas fore +0.32 +0.11 -0.47  wrist +0.23 -0.41 -0.33
+  J5 +30 (2) | nomi fore +0.32 +0.08 -0.65  wrist +0.90 -0.65 -1.42 | meas fore +0.30 -0.02 -0.65  wrist +0.18 -0.05 -1.37
+  J5 -30 (2) | nomi fore +0.48 +0.05 -0.71  wrist -0.71 +1.17 +0.06 | meas fore +0.46 -0.06 -0.71  wrist -0.33 +0.13 +0.02

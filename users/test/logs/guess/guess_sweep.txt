@@ -1,0 +1,48 @@
+Guess sweep on live_kf_cmd.csv (28 s). IMU share 50 %, IMU moved back 30 ms.
+command speed(s) used: [10.]; code's v_max = 16.0 deg/s; fitted v_max = 26.5 deg/s
+logged guess vs my recomputed code guess (check): rms diff 0.78 deg/s
+guess alone vs encoder reference while moving: code 9.74 deg/s, fitted 7.65 deg/s
+rows with guess on: 73 %, arm moving: 73 %, guess on while still: 2 %
+per-joint guess: v = 26.4 deg/s; alone vs encoder reference while moving: 5.72 deg/s
+
+=== guess = code ===
+ guess    q_a      pred-next-enc  pred-next-IMU  speed vs enc-ref  speed vs IMU-ref  still-speed  outage-worst
+    0%     3e+05       0.387          0.189           4.09              4.14           0.55         1.68
+   10%     1e+06       0.382          0.197           4.09              4.45           0.93         1.54
+   20%     1e+06       0.386          0.244           5.59              6.09           1.26         1.46
+   30%     1e+06       0.413          0.306           6.92              7.46           1.53         1.59
+   40%     1e+06       0.464          0.372           7.87              8.43           1.72         1.71
+   50%     1e+06       0.534          0.439           8.51              9.07           1.83         1.82
+   60%     1e+06       0.619          0.505           8.94              9.51           1.91         1.91
+   70%     1e+06       0.713          0.568           9.24              9.80           1.95         1.98
+   80%     1e+06       0.810          0.627           9.45             10.01           1.99         2.20
+   90%     1e+06       0.906          0.681           9.61             10.17           2.01         2.57
+  100%     1e+06       0.997          0.728           9.74             10.30           2.03         2.93
+
+=== guess = fitted ===
+ guess    q_a      pred-next-enc  pred-next-IMU  speed vs enc-ref  speed vs IMU-ref  still-speed  outage-worst
+    0%     3e+05       0.387          0.189           4.09              4.14           0.55         1.68
+   10%     1e+06       0.375          0.189           3.48              3.92           1.32         1.59
+   20%     1e+06       0.365          0.219           4.35              5.01           2.01         1.50
+   30%     1e+06       0.368          0.263           5.33              6.05           2.51         1.48
+   40%     1e+06       0.387          0.311           6.08              6.82           2.83         1.47
+   50%     1e+06       0.422          0.361           6.61              7.35           3.03         1.48
+   60%     1e+06       0.470          0.410           6.96              7.71           3.16         1.55
+   70%     1e+06       0.525          0.457           7.21              7.96           3.24         1.77
+   80%     1e+06       0.585          0.501           7.40              8.14           3.29         1.98
+   90%     1e+06       0.646          0.541           7.53              8.28           3.33         2.18
+  100%     1e+06       0.703          0.576           7.65              8.39           3.36         2.36
+
+=== guess = per-joint ===
+ guess    q_a      pred-next-enc  pred-next-IMU  speed vs enc-ref  speed vs IMU-ref  still-speed  outage-worst
+    0%     3e+05       0.387          0.189           4.09              4.14           0.55         1.68
+   10%     3e+05       0.355          0.187           2.92              3.55           1.89         1.59
+   20%     1e+06       0.356          0.193           3.17              3.88           2.60         1.61
+   30%     1e+06       0.346          0.219           3.80              4.60           3.26         1.55
+   40%     1e+06       0.347          0.250           4.37              5.19           3.69         1.57
+   50%     1e+06       0.359          0.284           4.79              5.62           3.96         1.71
+   60%     1e+06       0.380          0.318           5.10              5.92           4.13         1.84
+   70%     1e+06       0.408          0.350           5.32              6.14           4.24         1.95
+   80%     1e+06       0.442          0.380           5.48              6.30           4.31         2.11
+   90%     1e+06       0.478          0.407           5.61              6.42           4.36         2.35
+  100%     1e+06       0.513          0.431           5.72              6.52           4.40         2.56

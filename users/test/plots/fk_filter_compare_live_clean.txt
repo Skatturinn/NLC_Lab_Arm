@@ -1,0 +1,32 @@
+Jacobian check (analytic joint axes vs numeric derivative, 200 random poses, 1 deg residual): max diff 0.009 (per deg)
+logs/live_quat_clean164.csv: 16399 rows
+
+ArmKF (current)
+  1.000 s outage: rms 0.969  worst 5.238   J1..J5 0.786 0.870 1.061 1.037 1.058
+  3.000 s outage: rms 1.273  worst 6.737   J1..J5 0.800 1.233 1.523 1.245 1.441
+  5.000 s outage: rms 1.296  worst 6.737   J1..J5 0.797 1.311 1.408 1.217 1.606
+  still jitter 53.112 mdeg/step | IMU update time 1.726 us per packet | rejected 0
+
+EKF  beta random walk (v1)
+  1.000 s outage: rms 1.216  worst 5.870   J1..J5 0.837 0.747 1.222 1.091 1.858
+  3.000 s outage: rms 1.338  worst 7.395   J1..J5 0.924 1.065 1.475 1.191 1.834
+  5.000 s outage: rms 1.610  worst 11.922   J1..J5 1.129 1.145 1.395 1.187 2.649
+  log 0 end: psi arm/fore/wrist -1.112 -0.183 0.174 deg
+  still jitter 63.585 mdeg/step | IMU update time 2.565 us per packet | rejected 0
+  link - encoder while held (after moving +  /  after moving -):  J2 0.169 / -0.005  J3 0.093 / -0.166  J4 0.459 / 0.716
+
+EKF  signed backlash + IMU tilt
+  1.000 s outage: rms 1.215  worst 5.844   J1..J5 0.837 0.750 1.205 1.101 1.858
+  3.000 s outage: rms 1.339  worst 7.395   J1..J5 0.925 1.076 1.472 1.195 1.833
+  5.000 s outage: rms 1.610  worst 11.938   J1..J5 1.129 1.155 1.385 1.190 2.649
+  log 0 end: psi arm/fore/wrist -1.104 -0.175 0.158 deg | backlash width b2..b4 0.102 0.019 -0.248 | IMU tilt error c arm/fore/wrist -0.293 -0.750 0.058
+  still jitter 78.709 mdeg/step | IMU update time 2.570 us per packet | rejected 0
+  link - encoder while held (after moving +  /  after moving -):  J2 -0.001 / -0.098  J3 0.082 / -0.030  J4 -0.146 / 0.188
+
+UKF  signed backlash + IMU tilt
+  1.000 s outage: rms 1.215  worst 5.844   J1..J5 0.837 0.750 1.205 1.101 1.858
+  3.000 s outage: rms 1.339  worst 7.395   J1..J5 0.925 1.076 1.472 1.195 1.833
+  5.000 s outage: rms 1.610  worst 11.936   J1..J5 1.129 1.155 1.385 1.190 2.649
+  log 0 end: psi arm/fore/wrist -1.104 -0.175 0.158 deg | backlash width b2..b4 0.102 0.019 -0.248 | IMU tilt error c arm/fore/wrist -0.293 -0.750 0.058
+  still jitter 78.708 mdeg/step | IMU update time 15.054 us per packet | rejected 0
+  link - encoder while held (after moving +  /  after moving -):  J2 -0.001 / -0.098  J3 0.082 / -0.030  J4 -0.146 / 0.188

@@ -1,0 +1,66 @@
+== q_acc 3e5 q_c 0.01
+  1.000 s outage: rms 0.732  worst 9.674   J1..J5 0.382 0.680 0.964 0.935 0.513
+  3.000 s outage: rms 0.775  worst 9.419   J1..J5 0.440 0.609 1.053 0.988 0.597
+  5.000 s outage: rms 0.878  worst 9.497   J1..J5 0.448 0.566 1.171 1.226 0.676
+  still jitter 238.624 mdeg/step | IMU update time 2.546 us per packet | rejected 0
+  link - encoder while held (after moving +  /  after moving -):  J2 -0.015 / -0.142  J3 0.228 / -0.166  J4 0.021 / -0.035
+== q_acc 3e5 q_c 0.1
+  1.000 s outage: rms 0.651  worst 7.953   J1..J5 0.383 0.633 0.821 0.797 0.513
+  3.000 s outage: rms 0.759  worst 7.257   J1..J5 0.440 0.638 1.026 0.932 0.597
+  5.000 s outage: rms 0.845  worst 8.601   J1..J5 0.448 0.572 1.119 1.155 0.676
+  still jitter 154.118 mdeg/step | IMU update time 2.530 us per packet | rejected 0
+  link - encoder while held (after moving +  /  after moving -):  J2 -0.015 / -0.133  J3 0.260 / -0.144  J4 0.073 / -0.074
+== q_acc 3e4 q_c 0.01
+  1.000 s outage: rms 0.632  worst 5.208   J1..J5 0.361 0.540 0.862 0.814 0.416
+  3.000 s outage: rms 0.746  worst 5.693   J1..J5 0.436 0.580 1.030 0.939 0.562
+  5.000 s outage: rms 0.905  worst 9.547   J1..J5 0.446 0.537 1.148 1.366 0.653
+  still jitter 131.597 mdeg/step | IMU update time 2.539 us per packet | rejected 75
+  link - encoder while held (after moving +  /  after moving -):  J2 0.004 / -0.150  J3 0.225 / -0.146  J4 0.083 / -0.091
+== q_acc 3e4 q_c 0.1
+  1.000 s outage: rms 0.585  worst 4.048   J1..J5 0.361 0.564 0.773 0.702 0.416
+  3.000 s outage: rms 0.746  worst 5.103   J1..J5 0.436 0.656 1.020 0.898 0.561
+  5.000 s outage: rms 0.832  worst 8.468   J1..J5 0.445 0.576 1.111 1.127 0.652
+  still jitter 84.839 mdeg/step | IMU update time 2.535 us per packet | rejected 1
+  link - encoder while held (after moving +  /  after moving -):  J2 -0.005 / -0.119  J3 0.294 / -0.132  J4 0.090 / -0.094
+== q_acc 1e4 q_c 0.01
+  1.000 s outage: rms 0.624  worst 4.622   J1..J5 0.358 0.513 0.860 0.810 0.404
+  3.000 s outage: rms 0.746  worst 5.700   J1..J5 0.435 0.581 1.034 0.937 0.553
+  5.000 s outage: rms 0.866  worst 9.086   J1..J5 0.446 0.541 1.147 1.235 0.647
+  still jitter 79.614 mdeg/step | IMU update time 2.538 us per packet | rejected 64
+  link - encoder while held (after moving +  /  after moving -):  J2 0.008 / -0.150  J3 0.226 / -0.142  J4 0.087 / -0.097
+== q_acc 1e4 q_c 0.1
+  1.000 s outage: rms 0.580  worst 3.998   J1..J5 0.359 0.558 0.772 0.694 0.403
+  3.000 s outage: rms 0.746  worst 5.076   J1..J5 0.436 0.663 1.022 0.895 0.552
+  5.000 s outage: rms 0.831  worst 8.461   J1..J5 0.446 0.582 1.112 1.124 0.646
+  still jitter 51.860 mdeg/step | IMU update time 2.549 us per packet | rejected 1
+  link - encoder while held (after moving +  /  after moving -):  J2 -0.004 / -0.116  J3 0.301 / -0.129  J4 0.078 / -0.086
+== q_acc 3e3 q_c 0.01
+  1.000 s outage: rms 0.628  worst 4.660   J1..J5 0.362 0.514 0.864 0.818 0.403
+  3.000 s outage: rms 0.750  worst 5.727   J1..J5 0.439 0.593 1.040 0.943 0.547
+  5.000 s outage: rms 0.857  worst 9.075   J1..J5 0.450 0.553 1.152 1.193 0.645
+  still jitter 40.590 mdeg/step | IMU update time 2.527 us per packet | rejected 57
+  link - encoder while held (after moving +  /  after moving -):  J2 0.009 / -0.150  J3 0.226 / -0.139  J4 0.074 / -0.088
+== q_acc 3e3 q_c 0.1
+  1.000 s outage: rms 0.581  worst 3.988   J1..J5 0.363 0.565 0.773 0.692 0.402
+  3.000 s outage: rms 0.748  worst 5.055   J1..J5 0.439 0.677 1.025 0.895 0.546
+  5.000 s outage: rms 0.834  worst 8.401   J1..J5 0.450 0.596 1.116 1.123 0.643
+  still jitter 27.729 mdeg/step | IMU update time 2.569 us per packet | rejected 1
+  link - encoder while held (after moving +  /  after moving -):  J2 -0.003 / -0.115  J3 0.301 / -0.127  J4 0.052 / -0.065
+== q_acc 3e3 q_c 0.3
+  1.000 s outage: rms 0.559  worst 3.601   J1..J5 0.364 0.583 0.729 0.630 0.402
+  3.000 s outage: rms 0.744  worst 4.668   J1..J5 0.439 0.711 1.008 0.869 0.546
+  5.000 s outage: rms 0.824  worst 8.010   J1..J5 0.450 0.621 1.097 1.091 0.642
+  log 0 end: psi arm/fore/wrist 2.498 2.330 -2.298 deg | backlash width b2..b4 0.192 0.269 -0.026 | IMU tilt error c arm/fore/wrist 0.453 -9.674 0.873
+  log 1 end: psi arm/fore/wrist 2.760 -1.856 -3.501 deg | backlash width b2..b4 0.184 0.491 0.160 | IMU tilt error c arm/fore/wrist -0.110 -9.729 0.367
+  log 2 end: psi arm/fore/wrist -2.412 -0.550 -2.546 deg | backlash width b2..b4 0.168 0.127 -0.008 | IMU tilt error c arm/fore/wrist 0.374 -8.663 0.936
+  still jitter 21.247 mdeg/step | IMU update time 2.531 us per packet | rejected 1
+  link - encoder while held (after moving +  /  after moving -):  J2 -0.012 / -0.077  J3 0.308 / -0.115  J4 -0.006 / -0.013
+== q_acc 3e3 q_c 1.0
+  1.000 s outage: rms 0.538  worst 3.598   J1..J5 0.365 0.594 0.684 0.577 0.402
+  3.000 s outage: rms 0.739  worst 4.447   J1..J5 0.440 0.732 0.994 0.846 0.545
+  5.000 s outage: rms 0.815  worst 7.594   J1..J5 0.450 0.641 1.081 1.062 0.642
+  log 0 end: psi arm/fore/wrist 2.498 2.330 -2.298 deg | backlash width b2..b4 0.107 0.157 -0.104 | IMU tilt error c arm/fore/wrist 0.406 -9.669 0.832
+  log 1 end: psi arm/fore/wrist 2.760 -1.856 -3.501 deg | backlash width b2..b4 0.120 0.343 -0.033 | IMU tilt error c arm/fore/wrist -0.141 -9.835 0.164
+  log 2 end: psi arm/fore/wrist -2.412 -0.550 -2.546 deg | backlash width b2..b4 0.072 0.078 -0.125 | IMU tilt error c arm/fore/wrist 0.327 -8.736 0.799
+  still jitter 17.568 mdeg/step | IMU update time 2.540 us per packet | rejected 3
+  link - encoder while held (after moving +  /  after moving -):  J2 -0.016 / -0.033  J3 0.248 / -0.093  J4 -0.069 / 0.052

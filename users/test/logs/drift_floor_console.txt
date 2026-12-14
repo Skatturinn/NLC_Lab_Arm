@@ -1,0 +1,54 @@
+Using arm port /dev/serial/by-id/usb-1a86_USB_Serial-if00-port0 -> /dev/ttyUSB1
+Using IMU port /dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0 -> /dev/ttyUSB0
+Waiting for IO thread to fetch initial encoder data... Success!
+IMU calibration sweep: 12 poses at speed 10, until the wrist and forearm magnetometers reach 3 (max 5 passes). KEEP CLEAR OF THE ARM.
+  IMU calibration before (sys/gyro/accel/mag, 0-3):  ARM 0/3/1/0  WRIST 0/3/1/0  BASE 1/3/0/0  FOREARM 0/3/1/0
+  Pose not reached within 30 s, continuing.
+  Pose not reached within 30 s, continuing.
+  pass 1: WRIST mag 3 (reached 3), FOREARM mag 1
+  Pose not reached within 30 s, continuing.
+  Pose not reached within 30 s, continuing.
+  pass 2: WRIST mag 3 (reached 3), FOREARM mag 1
+  Pose not reached within 30 s, continuing.
+  Pose not reached within 30 s, continuing.
+  pass 3: WRIST mag 3 (reached 3), FOREARM mag 1
+  Pose not reached within 30 s, continuing.
+  Pose not reached within 30 s, continuing.
+  pass 4: WRIST mag 3 (reached 3), FOREARM mag 1
+  Pose not reached within 30 s, continuing.
+  Pose not reached within 30 s, continuing.
+  pass 5: WRIST mag 3 (reached 3), FOREARM mag 1
+IMU WARNING: magnetometer calibration did not reach 3 after 5 passes (WRIST 3, FOREARM 1). IMU J3-J5 may drift.
+  IMU calibration after (sys/gyro/accel/mag, 0-3):  ARM 0/3/0/0  WRIST 0/3/3/3  BASE 0/3/0/0  FOREARM 1/3/1/1
+Dynamically tared IMUs to current encoder positions.
+RobotInterface successfully started dual-thread execution.
+  start  IMU - encoder:   0.00   0.00   0.00  -0.00   0.00
+
+=== QUIET 300 s (drift only) ===
+  t+30s  IMU - encoder:  -0.01   0.00   0.00  -0.00   0.00
+  t+60s  IMU - encoder:   0.00   0.00   0.00   0.00  -0.01
+  t+90s  IMU - encoder:   0.00   0.00   0.00   0.00  -0.01
+  t+120s  IMU - encoder:   0.00   0.00   0.00   0.00  -0.01
+  t+150s  IMU - encoder:   0.00   0.00   0.00   0.00  -0.01
+  t+180s  IMU - encoder:   0.00   0.00   0.00   0.00  -0.01
+  t+210s  IMU - encoder:   0.00   0.00   0.00   0.00  -0.01
+  t+240s  IMU - encoder:  -0.01   0.00   0.00  -0.00   0.00
+  t+270s  IMU - encoder:  -0.01   0.00   0.00  -0.00   0.00
+  t+300s  IMU - encoder:  -0.01   0.00   0.00  -0.00   0.00
+
+=== SHAKE each joint +-5 deg. KEEP CLEAR OF THE ARM ===
+  after J1  IMU - encoder:  -0.17   0.22  -0.59   0.12  -0.30
+  after J2  IMU - encoder:  -0.41  -0.22  -0.43   0.05  -0.80
+  after J3  IMU - encoder:  -0.58  -0.05  -0.38  -0.15  -1.21
+  after J4  IMU - encoder:  -0.47  -0.30  -0.26   0.22  -1.45
+  after J5  IMU - encoder:  -0.54  -0.00  -0.65  -0.00  -1.64
+
+=== QUIET 120 s ===
+  after 120 s quiet  IMU - encoder:  -0.54  -0.00  -0.65  -0.00  -1.64
+
+=== SHAKE all joints together 20 s. KEEP CLEAR ===
+
+=== QUIET 60 s ===
+  after shake-all  IMU - encoder:  -2.04   0.27  -0.61  -0.37  -1.21
+  end  IMU - encoder:  -2.04   0.27  -0.61  -0.37  -1.21
+done

@@ -1,0 +1,23 @@
+Using arm port /dev/serial/by-id/usb-1a86_USB_Serial-if00-port0 -> /dev/ttyUSB1
+Using IMU port /dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0 -> /dev/ttyUSB0
+Waiting for IO thread to fetch initial encoder data... Success!
+IMU calibration sweep: 12 poses at speed 10, until the wrist and forearm magnetometers reach 3 (max 5 passes). KEEP CLEAR OF THE ARM.
+  IMU calibration before (sys/gyro/accel/mag, 0-3):  ARM 0/3/0/0  WRIST 0/3/0/0  BASE 0/3/0/0  FOREARM 0/3/0/0
+  pass 1: WRIST mag 2, FOREARM mag 2
+  pass 2: WRIST mag 3 (reached 3), FOREARM mag 2 (reached 3)
+  IMU calibration after (sys/gyro/accel/mag, 0-3):  ARM 0/3/1/2  WRIST 0/3/1/3  BASE 0/3/0/0  FOREARM 3/3/0/2
+Dynamically tared IMUs to current encoder positions.
+RobotInterface successfully started dual-thread execution.
+=== pass 1/2
+IMU calibration sweep: 12 poses at speed 10, until the wrist and forearm magnetometers reach 3 (max 5 passes). KEEP CLEAR OF THE ARM.
+  IMU calibration before (sys/gyro/accel/mag, 0-3):  ARM 0/3/1/2  WRIST 0/3/1/3  BASE 0/3/0/0  FOREARM 3/3/0/2
+  pass 1: WRIST mag 3 (reached 3), FOREARM mag 3 (reached 3)
+  IMU calibration after (sys/gyro/accel/mag, 0-3):  ARM 0/3/1/1  WRIST 0/3/1/3  BASE 0/3/0/0  FOREARM 3/3/0/3
+Dynamically tared IMUs to current encoder positions.
+=== pass 2/2
+IMU calibration sweep: 12 poses at speed 10, until the wrist and forearm magnetometers reach 3 (max 5 passes). KEEP CLEAR OF THE ARM.
+  IMU calibration before (sys/gyro/accel/mag, 0-3):  ARM 0/3/1/1  WRIST 0/3/1/3  BASE 0/3/0/0  FOREARM 3/3/0/3
+  pass 1: WRIST mag 3 (reached 3), FOREARM mag 3 (reached 3)
+  IMU calibration after (sys/gyro/accel/mag, 0-3):  ARM 0/3/1/2  WRIST 0/3/1/3  BASE 0/3/0/0  FOREARM 3/3/0/3
+Dynamically tared IMUs to current encoder positions.
+done

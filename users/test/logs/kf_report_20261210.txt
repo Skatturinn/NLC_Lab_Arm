@@ -1,0 +1,18 @@
+
+Replay of the 2026-12-10 recording (79 s, 3 passes, speed 10)
+data    filter          still mean  still max  moving: vs next encoder rms
+clean   current UKF         0.001°     0.002°                       0.826°
+clean   proposed KF         0.004°     0.080°                       0.424°
+clean   encoders only       0.000°     0.000°                       0.827°
+
+Fault windows (fault start .. +3 s): largest |estimate − encoder| [deg]
+  1) one zero WRIST packet                                   proposed  2.31   current  2.41   encoders-only  2.41   | IMU readings rejected by gate: 0
+  2) WRIST missing 1 s, returns restarted (heading 60° off)  proposed  1.90   current  1.95   encoders-only  1.90   | IMU readings rejected by gate: 200
+  3) no encoder readings for 1 s                             proposed  2.04   current 14.26   encoders-only 15.78   | IMU readings rejected by gate: 0
+  4) FOREARM heading snaps 170° and stays                    proposed  4.93   current  2.49   encoders-only  2.49   | IMU readings rejected by gate: 859
+
+Live run (79 s): after Start(), KF − encoder: still mean 0.033° max 1.719° | moving rms 0.453°
+  IMU angle − encoder after Start() [deg]  J1..J5 mean: -0.40 +0.52 -0.21 +0.58 +3.29 | std: 0.79 1.08 0.90 0.92 14.27
+  missing-IMU samples: {'arm': 0, 'wrist': 0, 'base': 0, 'fore': 0}  recalibration flags raised: {'arm': 0, 'wrist': 0, 'base': 0, 'fore': 0}
+Live run 1 (before the gate was added, no IMU events): KF − encoder still mean 0.006° max 0.354°, moving rms 0.305°, worst 1.86°
+Live run 2 (final code, J5 event): worst |KF − encoder| per joint: [1.13 1.76 1.49 1.3  5.38]  J5 rejections: 529

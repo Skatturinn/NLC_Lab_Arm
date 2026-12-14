@@ -1,0 +1,7 @@
+live_kf_long2: rms speed [deg/s]
+                     moving (error vs reference)        still (should be 0)
+                     J1    J2    J3    J4    J5          J1    J2    J3    J4    J5
+  encoder only         6.5   4.5   5.5   5.3   6.0         0.7   0.0   0.1   0.3   0.5
+  IMU only            12.5  10.1  10.4  10.8  13.9         0.9   0.7   0.8   0.8   2.9
+  hybrid               6.0   4.5   4.7   4.6   5.7         0.7   0.5   0.3   0.4   1.3
+  peak reference speed per joint:  48.3  47.5  42.1  41.3  44.8

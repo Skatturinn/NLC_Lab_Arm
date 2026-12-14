@@ -1,0 +1,128 @@
+--- shared/arm/ImuSensor.hpp	2026-12-10 00:29:36.371055125 -0500
++++ users/test/proposal_headers/ImuSensor.hpp	2026-12-10 20:57:07.129356330 -0500
+@@ -30,6 +30,7 @@
+ // Slots sent by ESP32/src/imu_firmware.cpp: 0 = ARM (link 2), 1 = WRIST (link 5),
+ // 2 = BASE (mobile base), 3 = FOREARM (link 3, added 2026-12-09). 235-byte packet.
+ constexpr int NUM_IMUS = 4;
++constexpr const char* IMU_NAMES[NUM_IMUS] = {"ARM", "WRIST", "BASE", "FOREARM"};
+ 
+ struct __attribute__((packed)) ImuDataPacket {
+     uint8_t header[2];       
+@@ -52,6 +53,9 @@
+ 
+     std::atomic<uint32_t> last_timestamp{0};
+     std::atomic<uint8_t> calibration{0}; // BNO055 CALIB_STAT: [sys:2][gyro:2][accel:2][mag:2], 0-3 each
++    std::atomic<bool> missing{false};     // the latest packet had this IMU's slot all zero (IMU not answering)
++    std::atomic<bool> needs_recal{false}; // IMU was restarted: calibration and heading reference lost
++    int zero_streak = 0;                  // consecutive all-zero packets (reader thread only)
+     // The reference quaternion used to "Tare" or "Re-orient" the IMU
+     double tare_w = 1.0;
+     double tare_x = 0.0;
+@@ -72,7 +76,24 @@
+ 
+     std::array<double, 4> q_mount_offset = {1.0, 0.0, 0.0, 0.0};
+ public:
+-    void UpdateData(const SensorData& data, uint32_t ts) {
++    // Returns true when this packet set the recalibration flag.
++    bool UpdateData(const SensorData& data, uint32_t ts) {
++        const double n2 = data.quat[0]*data.quat[0] + data.quat[1]*data.quat[1] + data.quat[2]*data.quat[2] + data.quat[3]*data.quat[3];
++        if (n2 < 0.25) {          // slot all zero: the IMU is not answering. Keep the last good reading (stall).
++            missing.store(true);
++            ++zero_streak;
++            return false;
++        }
++        // The firmware zeros a slot only after 5 failed reads, and re-initializes the IMU when it answers
++        // again, which wipes its calibration. A gyro level falling from 3 to 0 is the same restart.
++        bool restarted = false;
++        const uint8_t prev = calibration.load();
++        if (zero_streak >= 5 || (((prev >> 4) & 3) == 3 && ((data.calibration >> 4) & 3) == 0)) {
++            restarted = !needs_recal.exchange(true);
++        }
++        zero_streak = 0;
++        missing.store(false);
++
+         last_timestamp.store(ts); // atomic store to ensure thread safety
+         quat_w.store(data.quat[0]);
+         quat_x.store(data.quat[1]);
+@@ -83,8 +104,13 @@
+         accel_y.store(data.linAcc[1]);
+         accel_z.store(data.linAcc[2]);
+         calibration.store(data.calibration);
++        return restarted;
+     }
+ 
++    bool IsMissing() const { return missing.load(); }
++    bool NeedsRecalibration() const { return needs_recal.load(); }
++    void ClearRecalibration() { needs_recal.store(false); }
++
+     uint32_t GetTimestamp() const { return last_timestamp.load(); }
+     uint8_t GetCalibration() const { return calibration.load(); }
+ 
+@@ -353,6 +379,25 @@
+     std::atomic<bool> keep_running{false};
+     std::thread serial_thread;
+ 
++    // ESP32 clock -> Jetson steady_clock. offset = arrival time - ESP32 time; the smallest offset seen is the
++    // packet with the least transport delay, so packet time on the Jetson clock = ESP32 time + smallest offset.
++    // The smallest offset creeps up by 0.1 ms/s so a slow drift between the two clocks is followed. An ESP32
++    // reboot (its clock jumps back) starts over.
++    std::atomic<uint32_t> packet_ts_{0};
++    std::atomic<double> clock_offset_{0.0};
++    bool have_offset_ = false;
++    double last_arrival_ = 0.0;
++    void TrackClock(uint32_t ts) {
++        const double now = std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
++        const double off = now - ts / 1000.0;
++        double est = clock_offset_.load();
++        if (!have_offset_ || ts < packet_ts_.load()) { est = off; have_offset_ = true; }
++        else est = std::min(off, est + 1e-4 * (now - last_arrival_));
++        last_arrival_ = now;
++        clock_offset_.store(est);
++        packet_ts_.store(ts);
++    }
++
+     uint8_t CalculateChecksum(const uint8_t* data, size_t length) {
+         uint8_t crc = 0;
+         for (size_t i = 0; i < length; i++) crc ^= data[i]; // bitwise XOR
+@@ -406,6 +451,16 @@
+ 					buffer_len = n;
+ 					// continue; 
+ 				}
++                // Print ESP32 text lines ("MSG,...", e.g. "X stopped answering - now MISSING") instead of dropping them
++                for (;;) {
++                    uint8_t* m = static_cast<uint8_t*>(memmem(buffer, buffer_len, "MSG,", 4));
++                    if (!m) break;
++                    uint8_t* e = static_cast<uint8_t*>(memchr(m, '\n', buffer + buffer_len - m));
++                    if (!e) break; // line not complete yet
++                    std::cerr << "ESP32: " << std::string(reinterpret_cast<char*>(m) + 4, e - m - 4) << std::endl;
++                    memmove(m, e + 1, buffer + buffer_len - (e + 1));
++                    buffer_len -= (e + 1 - m);
++                }
+                 while (buffer_len >= PACKET_SIZE) { // buffer >= 121 bytes ( one full imu data packet)
+                     size_t start_idx = 0;
+                     bool found_header = false;
+@@ -438,8 +493,12 @@
+ 							); 
+                         
+                         if (expected_crc == packet->checksum) {
+-                            for (int k = 0; k < NUM_IMUS; ++k)
+-                                imu_array[k].UpdateData(packet->sensors[k], packet->timestamp);
++                            TrackClock(packet->timestamp);
++                            for (int k = 0; k < NUM_IMUS; ++k) {
++                                if (imu_array[k].UpdateData(packet->sensors[k], packet->timestamp))
++                                    std::cerr << "IMU WARNING: " << IMU_NAMES[k] << " was restarted and lost its calibration. "
++                                              << "Call CalibrateImus() when the arm can move safely." << std::endl;
++                            }
+ 
+                             memmove(buffer, buffer + PACKET_SIZE, buffer_len - PACKET_SIZE);
+                             buffer_len -= PACKET_SIZE;
+@@ -458,6 +517,9 @@
+     }
+ 
+ public:
++    // Jetson steady_clock time [s] at which the ESP32 sent packet `ts` (its ms counter).
++    double PacketTime(uint32_t ts) const { return ts / 1000.0 + clock_offset_.load(); }
++
+     std::array<ImuState, NUM_IMUS> imu_array; // slot order: see ImuDataPacket
+ 
+     ImuMultiplexer(std::string port_name, int baud = B500000) 

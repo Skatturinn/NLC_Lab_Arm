@@ -1,0 +1,15 @@
+Delay vs the encoders (encoder stamped when GetAngles returned), 100 ms angle change, RMSE vs lag.
+joint     signal moves  best ms        95% CI ms  RMSE best  at 0 ms  gain k
+   J1       gyro    34     34.2   [  32.5,  36.0]      0.133    0.361   1.041
+   J1 quaternion    34     39.3   [  38.0,  40.0]      0.090    0.387   1.002
+   J2       gyro    12     49.3   [  44.0,  54.0]      0.285    0.450   1.089
+   J2 quaternion    12     56.8   [  54.0,  60.0]      0.234    0.455   1.049
+   J3       gyro    12     14.1   [   9.0,  18.0]      0.223    0.245   1.039
+   J3 quaternion    12     19.1   [  16.0,  24.0]      0.208    0.254   1.003
+   J4       gyro    12     26.6   [  25.0,  28.0]      0.089    0.203   1.031
+   J4 quaternion    12     34.5   [  32.0,  37.0]      0.094    0.247   0.998
+   J5       gyro    22     22.7   [  21.0,  25.0]      0.203    0.351   1.010
+   J5 quaternion    22     30.6   [  29.0,  33.0]      0.165    0.409   0.964
+
+Gyro joint speed at rest (arm still): mean (bias) and std [deg/s]: J1 -0.003/0.499  J2 -0.002/0.339  J3 -0.013/0.342  J4 +0.003/0.323  J5 -0.019/0.617
+Raw gyro per IMU at rest, std [deg/s]: base 0.205  arm 0.744  fore 0.915  wrist 1.153

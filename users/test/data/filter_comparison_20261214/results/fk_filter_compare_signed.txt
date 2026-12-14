@@ -1,0 +1,40 @@
+Jacobian check (analytic joint axes vs numeric derivative, 200 random poses, 1 deg residual): max diff 0.009 (per deg)
+logs/gyro_sweep_imuplus.csv: 13558 rows
+logs/gyro_sweep_calrestore.csv: 13571 rows
+logs/gyro_sweep_settled.csv: 13562 rows
+
+ArmKF (current)
+  1.000 s outage: rms 0.626  worst 4.444   J1..J5 0.505 0.729 0.678 0.689 0.489
+  3.000 s outage: rms 0.788  worst 4.978   J1..J5 0.469 0.872 0.965 0.905 0.613
+  5.000 s outage: rms 0.859  worst 8.201   J1..J5 0.467 0.785 1.076 1.134 0.639
+  still jitter 15.352 mdeg/step | IMU update time 1.776 us per packet | rejected 0
+
+EKF  beta random walk (v1)
+  1.000 s outage: rms 0.561  worst 3.641   J1..J5 0.383 0.581 0.684 0.598 0.512
+  3.000 s outage: rms 0.746  worst 4.476   J1..J5 0.440 0.715 0.999 0.853 0.596
+  5.000 s outage: rms 0.817  worst 7.567   J1..J5 0.447 0.626 1.075 1.067 0.675
+  log 0 end: psi arm/fore/wrist 2.474 2.308 -2.340 deg
+  log 1 end: psi arm/fore/wrist 2.736 -1.879 -3.552 deg
+  log 2 end: psi arm/fore/wrist -2.430 -0.569 -2.577 deg
+  still jitter 85.348 mdeg/step | IMU update time 2.551 us per packet | rejected 0
+  link - encoder while held (after moving +  /  after moving -):  J2 0.088 / 0.108  J3 -9.055 / -9.517  J4 8.512 / 9.510
+
+EKF  signed backlash + IMU tilt
+  1.000 s outage: rms 0.790  worst 8.075   J1..J5 0.382 0.663 1.047 1.085 0.514
+  3.000 s outage: rms 0.824  worst 8.201   J1..J5 0.440 0.587 1.130 1.105 0.598
+  5.000 s outage: rms 0.935  worst 9.794   J1..J5 0.448 0.574 1.253 1.346 0.677
+  log 0 end: psi arm/fore/wrist 2.477 2.314 -2.336 deg | backlash width b2..b4 -0.077 -0.054 -0.091 | IMU tilt error c arm/fore/wrist 0.483 -9.580 0.963
+  log 1 end: psi arm/fore/wrist 2.738 -1.877 -3.547 deg | backlash width b2..b4 -0.096 -0.079 -0.129 | IMU tilt error c arm/fore/wrist -0.220 -10.082 -0.070
+  log 2 end: psi arm/fore/wrist -2.428 -0.567 -2.575 deg | backlash width b2..b4 -0.076 -0.058 -0.089 | IMU tilt error c arm/fore/wrist 0.199 -8.883 0.713
+  still jitter 243.131 mdeg/step | IMU update time 2.555 us per packet | rejected 0
+  link - encoder while held (after moving +  /  after moving -):  J2 -0.003 / -0.077  J3 -0.172 / -0.031  J4 0.083 / 0.002
+
+UKF  signed backlash + IMU tilt
+  1.000 s outage: rms 0.791  worst 8.072   J1..J5 0.382 0.666 1.047 1.085 0.514
+  3.000 s outage: rms 0.824  worst 8.201   J1..J5 0.440 0.587 1.129 1.105 0.598
+  5.000 s outage: rms 0.935  worst 9.796   J1..J5 0.448 0.574 1.253 1.346 0.677
+  log 0 end: psi arm/fore/wrist 2.477 2.314 -2.336 deg | backlash width b2..b4 -0.077 -0.054 -0.091 | IMU tilt error c arm/fore/wrist 0.483 -9.580 0.963
+  log 1 end: psi arm/fore/wrist 2.738 -1.877 -3.547 deg | backlash width b2..b4 -0.096 -0.079 -0.129 | IMU tilt error c arm/fore/wrist -0.220 -10.082 -0.070
+  log 2 end: psi arm/fore/wrist -2.428 -0.567 -2.575 deg | backlash width b2..b4 -0.076 -0.058 -0.089 | IMU tilt error c arm/fore/wrist 0.199 -8.883 0.713
+  still jitter 243.224 mdeg/step | IMU update time 15.087 us per packet | rejected 0
+  link - encoder while held (after moving +  /  after moving -):  J2 -0.003 / -0.077  J3 -0.172 / -0.031  J4 0.083 / 0.002

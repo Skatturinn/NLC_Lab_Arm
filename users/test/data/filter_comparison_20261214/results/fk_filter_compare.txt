@@ -1,0 +1,40 @@
+Jacobian check (analytic joint axes vs numeric derivative, 200 random poses, 1 deg residual): max diff 0.009 (per deg)
+logs/gyro_sweep_imuplus.csv: 13558 rows
+logs/gyro_sweep_calrestore.csv: 13571 rows
+logs/gyro_sweep_settled.csv: 13562 rows
+
+ArmKF (current)
+  1.000 s outage: rms 0.626  worst 4.444   J1..J5 0.505 0.729 0.678 0.689 0.489
+  3.000 s outage: rms 0.788  worst 4.978   J1..J5 0.469 0.872 0.965 0.905 0.613
+  5.000 s outage: rms 0.859  worst 8.201   J1..J5 0.467 0.785 1.076 1.134 0.639
+  still jitter 15.352 mdeg/step | IMU update time 1.793 us per packet | rejected 0
+
+EKF  (FK quat)
+  1.000 s outage: rms 0.561  worst 3.641   J1..J5 0.383 0.581 0.684 0.598 0.512
+  3.000 s outage: rms 0.746  worst 4.476   J1..J5 0.440 0.715 0.999 0.853 0.596
+  5.000 s outage: rms 0.817  worst 7.567   J1..J5 0.447 0.626 1.075 1.067 0.675
+  log 0 end: psi arm/fore/wrist 2.474 2.308 -2.340 deg
+  log 1 end: psi arm/fore/wrist 2.736 -1.879 -3.552 deg
+  log 2 end: psi arm/fore/wrist -2.430 -0.569 -2.577 deg
+  still jitter 85.348 mdeg/step | IMU update time 1.910 us per packet | rejected 0
+  backlash beta while held (after moving +  /  after moving -):  J2 0.088 / 0.108  J3 -9.055 / -9.517  J4 8.512 / 9.510
+
+UKF  a=1.0
+  1.000 s outage: rms 0.561  worst 3.640   J1..J5 0.383 0.581 0.684 0.598 0.512
+  3.000 s outage: rms 0.746  worst 4.476   J1..J5 0.440 0.715 0.999 0.853 0.596
+  5.000 s outage: rms 0.817  worst 7.568   J1..J5 0.447 0.627 1.075 1.067 0.675
+  log 0 end: psi arm/fore/wrist 2.474 2.308 -2.340 deg
+  log 1 end: psi arm/fore/wrist 2.736 -1.879 -3.552 deg
+  log 2 end: psi arm/fore/wrist -2.430 -0.569 -2.577 deg
+  still jitter 85.330 mdeg/step | IMU update time 10.466 us per packet | rejected 0
+  backlash beta while held (after moving +  /  after moving -):  J2 0.088 / 0.108  J3 -9.055 / -9.517  J4 8.512 / 9.510
+
+UKF  a=0.5
+  1.000 s outage: rms 0.561  worst 3.640   J1..J5 0.383 0.581 0.684 0.598 0.512
+  3.000 s outage: rms 0.746  worst 4.476   J1..J5 0.440 0.715 0.999 0.853 0.596
+  5.000 s outage: rms 0.817  worst 7.568   J1..J5 0.447 0.627 1.075 1.067 0.675
+  log 0 end: psi arm/fore/wrist 2.474 2.308 -2.340 deg
+  log 1 end: psi arm/fore/wrist 2.736 -1.879 -3.552 deg
+  log 2 end: psi arm/fore/wrist -2.430 -0.569 -2.577 deg
+  still jitter 85.331 mdeg/step | IMU update time 10.399 us per packet | rejected 0
+  backlash beta while held (after moving +  /  after moving -):  J2 0.088 / 0.108  J3 -9.055 / -9.517  J4 8.512 / 9.510

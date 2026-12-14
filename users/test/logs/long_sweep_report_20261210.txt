@@ -1,0 +1,12 @@
+
+Run 1: Start() took 49 s, 2 sweep pass(es) [('2', '2'), ('3', '2')] (wrist, forearm mag after each)
+  after Start(): KF − encoder  still mean 0.013° max 0.583° | moving rms 0.308° | worst per joint [1.08 1.74 1.46 1.5  1.63]
+  IMU angle − encoder std per joint [0.76 1.11 0.88 1.03 1.82] | gate rejections [0, 0, 0, 0, 0] | 'disagrees' flags [0, 0, 0, 0, 0] | missing [0, 0, 0, 0] | recal flags [0, 0, 0, 0]
+
+Run 2: Start() took 49 s, 2 sweep pass(es) [('2', '2'), ('3', '3')] (wrist, forearm mag after each)
+  after Start(): KF − encoder  still mean 0.005° max 0.232° | moving rms 0.306° | worst per joint [1.19 1.75 1.39 1.44 1.72]
+  IMU angle − encoder std per joint [0.77 1.16 0.9  0.77 1.79] | gate rejections [0, 0, 0, 0, 0] | 'disagrees' flags [0, 0, 0, 0, 0] | missing [0, 0, 0, 0] | recal flags [0, 0, 0, 0]
+
+Run 3: Start() took 49 s, 2 sweep pass(es) [('2', '2'), ('3', '3')] (wrist, forearm mag after each)
+  after Start(): KF − encoder  still mean 0.007° max 0.460° | moving rms 0.338° | worst per joint [1.08 1.8  1.37 1.36 2.24]
+  IMU angle − encoder std per joint [0.84 1.16 0.9  0.82 9.98] | gate rejections [0, 0, 0, 0, 0] | 'disagrees' flags [0, 0, 0, 0, 0] | missing [0, 0, 0, 0] | recal flags [0, 0, 0, 0]

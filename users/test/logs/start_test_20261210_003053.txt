@@ -1,0 +1,37 @@
+Using arm port /dev/serial/by-id/usb-1a86_USB_Serial-if00-port0 -> /dev/ttyUSB1
+Using IMU port /dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0 -> /dev/ttyUSB0
+Waiting for IO thread to fetch initial encoder data...  [watch 1.83 s] ARM IMU step 176.74 deg
+  [watch 1.83 s] WRIST IMU step 99.74 deg
+ Success!
+IMU calibration sweep: 12 poses at speed 10. KEEP CLEAR OF THE ARM.
+  IMU calibration before (sys/gyro/accel/mag, 0-3):  ARM 0/3/0/0  WRIST 0/3/1/0  BASE 0/3/0/0  FOREARM 0/3/0/0
+  [watch 22.11 s] WRIST IMU step 53.46 deg
+  [watch 26.93 s] ARM IMU step 172.48 deg
+  [watch 26.93 s] WRIST IMU step 87.52 deg
+  [watch 28.67 s] ARM IMU step 161.67 deg
+  [watch 30.70 s] WRIST IMU step 92.38 deg
+  IMU calibration after (sys/gyro/accel/mag, 0-3):  ARM 0/0/0/0  WRIST 0/0/0/0  BASE 0/0/0/0  FOREARM 0/0/0/0
+Dynamically tared IMUs to current encoder positions.
+RobotInterface successfully started dual-thread execution.
+
+Start() returned 0 after 32.3 s
+
+10 s with the arm still: UKF angle - encoder angle [deg]
+  [watch 32.30 s] ARM IMU step 177.75 deg
+  [watch 32.30 s] WRIST IMU step 92.45 deg
+ 33.3 s  enc    0.1    0.0   -0.5   -1.0    0.7    0.6  | diff   0.00   0.00   0.00   0.00   0.00   0.00
+ 34.3 s  enc    0.1    0.0   -0.5   -1.0    0.7    0.6  | diff   0.00   0.00   0.00   0.00   0.00   0.00
+ 35.3 s  enc    0.1    0.0   -0.5   -1.0    0.7    0.6  | diff   0.00   0.00   0.00   0.00   0.00  -0.00
+ 36.3 s  enc    0.1    0.0   -0.5   -1.0    0.7    0.6  | diff   0.00   0.00   0.00   0.00   0.00  -0.00
+ 37.3 s  enc    0.1    0.0   -0.5   -1.0    0.7    0.6  | diff   0.00   0.00   0.00   0.00   0.00   0.00
+ 38.3 s  enc    0.1    0.0   -0.5   -1.0    0.7    0.6  | diff   0.00   0.00   0.00   0.00   0.00   0.00
+ 39.3 s  enc    0.1    0.0   -0.5   -1.0    0.7    0.6  | diff   0.00   0.00   0.00   0.00   0.00   0.00
+ 40.3 s  enc    0.1    0.0   -0.5   -1.0    0.7    0.6  | diff   0.00   0.00   0.00   0.00   0.00  -0.00
+ 41.3 s  enc    0.1    0.0   -0.5   -1.0    0.7    0.6  | diff   0.00   0.00   0.00   0.00   0.00  -0.00
+ 42.3 s  enc    0.1    0.0   -0.5   -1.0    0.7    0.6  | diff   0.00   0.00   0.00   0.00   0.00  -0.00
+Largest |UKF - encoder| while still: 0.00 deg
+
+Calling Home()...
+Sending robot to home position (0,0,0,0,0,0)...
+Robot reached home. Taring IMUs to zero.
+Done after 42.4 s

@@ -1,0 +1,12 @@
+enc_lag 0 gyro_lag 0.015: 1.000 0.507 worst 3.707 | 3.000 0.668 worst 3.907 | 5.000 0.721 worst 6.768 | jitter 13.484
+enc_lag 0 gyro_lag 0.04: 1.000 0.540 worst 3.710 | 3.000 0.719 worst 4.281 | 5.000 0.787 worst 7.474 | jitter 14.060
+enc_lag 0 gyro_lag 0.06: 1.000 0.555 worst 3.729 | 3.000 0.735 worst 4.447 | 5.000 0.805 worst 7.597 | jitter 14.350
+enc_lag 0.01 gyro_lag 0.015: 1.000 0.540 worst 3.958 | 3.000 0.668 worst 4.161 | 5.000 0.725 worst 6.819 | jitter 15.489
+enc_lag 0.01 gyro_lag 0.04: 1.000 0.570 worst 3.960 | 3.000 0.717 worst 4.341 | 5.000 0.789 worst 7.534 | jitter 15.974
+enc_lag 0.01 gyro_lag 0.06: 1.000 0.584 worst 3.979 | 3.000 0.732 worst 4.508 | 5.000 0.807 worst 7.659 | jitter 16.277
+enc_lag 0.02 gyro_lag 0.015: 1.000 0.582 worst 4.203 | 3.000 0.676 worst 4.411 | 5.000 0.737 worst 6.876 | jitter 18.204
+enc_lag 0.02 gyro_lag 0.04: 1.000 0.607 worst 4.205 | 3.000 0.722 worst 4.496 | 5.000 0.798 worst 7.602 | jitter 18.666
+enc_lag 0.02 gyro_lag 0.06: 1.000 0.620 worst 4.223 | 3.000 0.737 worst 4.579 | 5.000 0.815 worst 7.729 | jitter 18.977
+enc_lag 0.03 gyro_lag 0.015: 1.000 0.629 worst 4.444 | 3.000 0.692 worst 4.660 | 5.000 0.755 worst 6.938 | jitter 22.422
+enc_lag 0.03 gyro_lag 0.04: 1.000 0.650 worst 4.446 | 3.000 0.734 worst 4.743 | 5.000 0.813 worst 7.677 | jitter 23.933
+enc_lag 0.03 gyro_lag 0.06: 1.000 0.662 worst 4.465 | 3.000 0.749 worst 4.797 | 5.000 0.829 worst 7.806 | jitter 24.513

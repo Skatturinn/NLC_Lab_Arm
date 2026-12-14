@@ -1,0 +1,458 @@
+Using arm port /dev/serial/by-id/usb-1a86_USB_Serial-if00-port0 -> /dev/ttyUSB1
+Using IMU port /dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0 -> /dev/ttyUSB0
+  [cal 0.05 s, pass 0] ARM 0/3/1/0
+  [cal 0.05 s, pass 0] WRIST 0/3/1/0
+  [cal 0.05 s, pass 0] BASE 0/3/0/0
+  [cal 0.05 s, pass 0] FOREARM 0/3/0/0
+Waiting for IO thread to fetch initial encoder data... Success!
+IMU calibration sweep: 12 poses at speed 10. KEEP CLEAR OF THE ARM.
+  IMU calibration before (sys/gyro/accel/mag, 0-3):  ARM 0/3/1/0  WRIST 0/3/1/0  BASE 0/3/0/0  FOREARM 0/3/0/0
+  [cal 5.36 s, pass 0] WRIST 1/3/1/0
+  [cal 5.51 s, pass 0] WRIST 2/3/1/0
+  [cal 6.21 s, pass 0] WRIST 1/3/1/0
+  [cal 6.31 s, pass 0] WRIST 0/3/1/0
+  [cal 6.91 s, pass 0] WRIST 1/3/1/0
+  [cal 7.01 s, pass 0] WRIST 2/3/1/0
+  [cal 7.26 s, pass 0] WRIST 3/3/1/0
+  [cal 7.56 s, pass 0] FOREARM 1/3/0/0
+  [cal 7.61 s, pass 0] WRIST 2/3/1/0
+  [cal 7.81 s, pass 0] WRIST 1/3/1/0
+  [cal 7.91 s, pass 0] WRIST 0/3/1/0
+  [cal 8.41 s, pass 0] FOREARM 2/3/0/0
+  [cal 9.46 s, pass 0] WRIST 1/3/1/0
+  [cal 9.61 s, pass 0] WRIST 2/3/1/0
+  [cal 9.71 s, pass 0] WRIST 2/3/1/1
+  [cal 9.71 s, pass 0] FOREARM 2/3/0/1
+  [cal 9.81 s, pass 0] FOREARM 1/3/0/1
+  [cal 10.01 s, pass 0] WRIST 1/3/1/1
+  [cal 10.32 s, pass 0] WRIST 0/3/1/1
+  [cal 10.62 s, pass 0] WRIST 1/3/1/1
+  [cal 10.82 s, pass 0] WRIST 2/3/1/1
+  [cal 11.22 s, pass 0] WRIST 1/3/1/1
+  [cal 11.32 s, pass 0] WRIST 0/3/1/1
+  [cal 12.12 s, pass 0] FOREARM 2/3/0/1
+  [cal 13.07 s, pass 0] ARM 0/3/1/1
+  [cal 13.27 s, pass 0] FOREARM 1/3/0/1
+  [cal 13.77 s, pass 0] FOREARM 2/3/0/1
+  [cal 14.67 s, pass 0] FOREARM 3/3/0/1
+  [cal 15.37 s, pass 0] FOREARM 2/3/0/1
+  [cal 15.57 s, pass 0] WRIST 0/3/1/2
+  [cal 16.02 s, pass 0] FOREARM 1/3/0/1
+  [cal 16.37 s, pass 0] WRIST 1/3/1/2
+  [cal 16.47 s, pass 0] WRIST 2/3/1/2
+  [cal 17.18 s, pass 0] WRIST 1/3/1/2
+  [cal 17.28 s, pass 0] FOREARM 1/3/0/2
+  [cal 17.33 s, pass 0] FOREARM 0/3/0/2
+  [cal 18.43 s, pass 0] WRIST 2/3/1/2
+  [cal 18.59 s, pass 0] FOREARM 1/3/0/2
+  [cal 19.24 s, pass 0] WRIST 1/3/1/2
+  [cal 19.39 s, pass 0] WRIST 0/3/1/2
+  [cal 19.85 s, pass 0] FOREARM 2/3/0/2
+  [cal 21.00 s, pass 0] FOREARM 3/3/0/2
+  [cal 23.15 s, pass 0] WRIST 1/3/1/2
+  [cal 23.15 s, pass 0] FOREARM 2/3/0/2
+  [cal 23.25 s, pass 0] WRIST 2/3/1/2
+  [cal 23.60 s, pass 0] WRIST 1/3/1/2
+  [cal 23.80 s, pass 0] WRIST 0/3/1/2
+  [cal 25.10 s, pass 0] WRIST 0/3/1/0
+  [cal 25.25 s, pass 0] WRIST 1/3/1/0
+  [cal 25.50 s, pass 0] WRIST 2/3/1/0
+  [cal 25.55 s, pass 0] FOREARM 3/3/0/2
+  [cal 26.26 s, pass 0] WRIST 1/3/1/0
+  [cal 26.36 s, pass 0] WRIST 0/3/1/0
+  [cal 27.56 s, pass 0] FOREARM 3/3/0/0
+  [cal 27.66 s, pass 0] FOREARM 2/3/0/0
+  [cal 27.71 s, pass 0] FOREARM 1/3/0/0
+  [cal 27.81 s, pass 0] FOREARM 0/3/0/0
+  IMU calibration after (sys/gyro/accel/mag, 0-3):  ARM 0/3/1/1  WRIST 0/3/1/0  BASE 0/3/0/0  FOREARM 0/3/0/0
+Dynamically tared IMUs to current encoder positions.
+RobotInterface successfully started dual-thread execution.
+=== pass 1/10 at 28.0 s
+IMU calibration sweep: 12 poses at speed 10. KEEP CLEAR OF THE ARM.
+  IMU calibration before (sys/gyro/accel/mag, 0-3):  ARM 0/3/1/1  WRIST 0/3/1/0  BASE 0/3/0/0  FOREARM 0/3/0/0
+  [cal 28.76 s, pass 1] WRIST 1/3/1/0
+  [cal 28.86 s, pass 1] WRIST 2/3/1/0
+  [cal 29.26 s, pass 1] ARM 0/3/1/0
+  [cal 29.51 s, pass 1] WRIST 1/3/1/0
+  [cal 30.11 s, pass 1] WRIST 2/3/1/0
+  [cal 30.41 s, pass 1] WRIST 3/3/1/0
+  [cal 30.66 s, pass 1] WRIST 2/3/1/0
+  [cal 30.86 s, pass 1] WRIST 1/3/1/0
+  [cal 31.06 s, pass 1] WRIST 0/3/1/0
+  [cal 31.16 s, pass 1] FOREARM 1/3/0/0
+  [cal 31.82 s, pass 1] FOREARM 2/3/0/0
+  [cal 32.67 s, pass 1] WRIST 1/3/1/0
+  [cal 32.77 s, pass 1] WRIST 2/3/1/0
+  [cal 32.87 s, pass 1] WRIST 2/3/1/1
+  [cal 32.97 s, pass 1] FOREARM 1/3/0/1
+  [cal 33.17 s, pass 1] WRIST 1/3/1/1
+  [cal 33.42 s, pass 1] WRIST 0/3/1/1
+  [cal 33.87 s, pass 1] WRIST 1/3/1/1
+  [cal 34.07 s, pass 1] WRIST 2/3/1/1
+  [cal 34.47 s, pass 1] WRIST 1/3/1/1
+  [cal 34.57 s, pass 1] WRIST 0/3/1/1
+  [cal 35.52 s, pass 1] FOREARM 2/3/0/1
+  [cal 35.87 s, pass 1] WRIST 0/3/1/2
+  [cal 36.22 s, pass 1] ARM 0/3/1/1
+  [cal 36.22 s, pass 1] FOREARM 1/3/0/1
+  [cal 37.02 s, pass 1] FOREARM 2/3/0/1
+  [cal 38.93 s, pass 1] FOREARM 1/3/0/1
+  [cal 39.28 s, pass 1] WRIST 1/3/1/2
+  [cal 39.43 s, pass 1] WRIST 2/3/1/2
+  [cal 39.93 s, pass 1] WRIST 1/3/1/2
+  [cal 40.23 s, pass 1] FOREARM 0/3/0/1
+  [cal 40.28 s, pass 1] FOREARM 0/3/0/2
+  [cal 40.43 s, pass 1] WRIST 0/3/1/2
+  [cal 40.88 s, pass 1] FOREARM 1/3/0/2
+  [cal 41.43 s, pass 1] WRIST 1/3/1/2
+  [cal 41.73 s, pass 1] WRIST 2/3/1/2
+  [cal 41.83 s, pass 1] WRIST 3/3/1/2
+  [cal 42.23 s, pass 1] WRIST 2/3/1/2
+  [cal 42.43 s, pass 1] WRIST 1/3/1/2
+  [cal 42.73 s, pass 1] WRIST 0/3/1/2
+  [cal 42.83 s, pass 1] FOREARM 2/3/0/2
+  [cal 44.29 s, pass 1] FOREARM 3/3/0/2
+  [cal 45.99 s, pass 1] WRIST 1/3/1/2
+  [cal 46.09 s, pass 1] WRIST 2/3/1/2
+  [cal 46.14 s, pass 1] FOREARM 2/3/0/2
+  [cal 46.49 s, pass 1] WRIST 1/3/1/2
+  [cal 46.59 s, pass 1] WRIST 0/3/1/2
+  [cal 46.99 s, pass 1] FOREARM 1/3/0/2
+  [cal 48.09 s, pass 1] FOREARM 2/3/0/2
+  [cal 48.19 s, pass 1] WRIST 1/3/1/2
+  [cal 48.34 s, pass 1] WRIST 2/3/1/2
+  [cal 48.49 s, pass 1] WRIST 3/3/1/2
+  [cal 48.49 s, pass 1] FOREARM 3/3/0/2
+  [cal 48.74 s, pass 1] WRIST 2/3/1/2
+  [cal 48.89 s, pass 1] WRIST 1/3/1/3
+  [cal 49.04 s, pass 1] WRIST 0/3/1/3
+  IMU calibration after (sys/gyro/accel/mag, 0-3):  ARM 0/3/1/1  WRIST 0/3/1/3  BASE 0/3/0/0  FOREARM 3/3/0/2
+=== pass 2/10 at 50.9 s
+IMU calibration sweep: 12 poses at speed 10. KEEP CLEAR OF THE ARM.
+  IMU calibration before (sys/gyro/accel/mag, 0-3):  ARM 0/3/1/1  WRIST 0/3/1/3  BASE 0/3/0/0  FOREARM 3/3/0/2
+  [cal 51.75 s, pass 2] WRIST 1/3/1/3
+  [cal 51.85 s, pass 2] WRIST 2/3/1/3
+  [cal 52.50 s, pass 2] WRIST 1/3/1/3
+  [cal 53.10 s, pass 2] WRIST 2/3/1/3
+  [cal 53.80 s, pass 2] WRIST 1/3/1/3
+  [cal 53.90 s, pass 2] WRIST 0/3/1/3
+  [cal 54.00 s, pass 2] WRIST 0/3/1/2
+  [cal 55.76 s, pass 2] WRIST 0/3/1/3
+  [cal 56.11 s, pass 2] WRIST 1/3/1/3
+  [cal 56.31 s, pass 2] WRIST 2/3/1/3
+  [cal 56.41 s, pass 2] WRIST 3/3/1/3
+  [cal 57.01 s, pass 2] WRIST 2/3/1/3
+  [cal 57.31 s, pass 2] WRIST 1/3/1/3
+  [cal 57.41 s, pass 2] WRIST 0/3/1/3
+  [cal 59.01 s, pass 2] ARM 0/3/1/2
+  [cal 62.27 s, pass 2] FOREARM 2/3/0/2
+  [cal 62.32 s, pass 2] WRIST 1/3/1/3
+  [cal 62.47 s, pass 2] WRIST 2/3/1/3
+  [cal 62.82 s, pass 2] WRIST 1/3/1/3
+  [cal 63.07 s, pass 2] WRIST 0/3/1/3
+  [cal 63.67 s, pass 2] FOREARM 1/3/0/2
+  [cal 63.97 s, pass 2] FOREARM 1/3/0/3
+  [cal 64.22 s, pass 2] FOREARM 2/3/0/3
+  [cal 64.87 s, pass 2] WRIST 1/3/1/3
+  [cal 65.07 s, pass 2] WRIST 2/3/1/3
+  [cal 65.32 s, pass 2] WRIST 3/3/1/3
+  [cal 65.57 s, pass 2] FOREARM 3/3/0/3
+  [cal 65.67 s, pass 2] WRIST 2/3/1/3
+  [cal 65.82 s, pass 2] WRIST 1/3/1/3
+  [cal 66.27 s, pass 2] WRIST 0/3/1/3
+  [cal 67.48 s, pass 2] FOREARM 3/3/0/2
+  [cal 68.28 s, pass 2] ARM 1/3/1/2
+  [cal 68.48 s, pass 2] ARM 2/3/1/2
+  [diag 68.7678 s] FOREARM slot ZERO (missing) esp_ms=1130525
+  [cal 68.78 s, pass 2] ARM 0/3/1/2
+  [cal 68.78 s, pass 2] FOREARM 3/3/3/3
+  [diag 68.7852 s] FOREARM slot back esp_ms=1130545
+  [cal 68.83 s, pass 2] FOREARM 3/3/0/2
+  [cal 69.23 s, pass 2] WRIST 1/3/1/3
+  [cal 69.33 s, pass 2] WRIST 2/3/1/3
+  [cal 69.73 s, pass 2] WRIST 1/3/1/3
+  [cal 69.83 s, pass 2] WRIST 0/3/1/3
+  [cal 70.03 s, pass 2] FOREARM 2/3/0/2
+  [cal 70.63 s, pass 2] FOREARM 1/3/0/2
+  [cal 71.23 s, pass 2] FOREARM 2/3/0/2
+  [cal 71.43 s, pass 2] WRIST 1/3/1/3
+  [cal 71.58 s, pass 2] WRIST 2/3/1/3
+  [cal 71.83 s, pass 2] FOREARM 3/3/0/2
+  [cal 71.98 s, pass 2] WRIST 1/3/1/3
+  [cal 72.23 s, pass 2] WRIST 0/3/1/3
+  IMU calibration after (sys/gyro/accel/mag, 0-3):  ARM 0/3/1/2  WRIST 0/3/1/3  BASE 0/3/0/0  FOREARM 3/3/0/2
+=== pass 3/10 at 74.2 s
+IMU calibration sweep: 12 poses at speed 10. KEEP CLEAR OF THE ARM.
+  IMU calibration before (sys/gyro/accel/mag, 0-3):  ARM 0/3/1/2  WRIST 0/3/1/3  BASE 0/3/0/0  FOREARM 3/3/0/2
+  [cal 75.04 s, pass 3] WRIST 1/3/1/3
+  [cal 75.14 s, pass 3] WRIST 2/3/1/3
+  [cal 75.39 s, pass 3] WRIST 3/3/1/3
+  [cal 75.69 s, pass 3] WRIST 2/3/1/3
+  [cal 75.84 s, pass 3] WRIST 1/3/1/3
+  [cal 76.19 s, pass 3] WRIST 2/3/1/3
+  [cal 76.34 s, pass 3] WRIST 3/3/1/3
+  [cal 76.69 s, pass 3] WRIST 2/3/1/3
+  [cal 76.79 s, pass 3] WRIST 1/3/1/3
+  [cal 76.99 s, pass 3] WRIST 0/3/1/3
+  [cal 78.04 s, pass 3] ARM 1/3/1/2
+  [cal 78.24 s, pass 3] ARM 2/3/1/2
+  [cal 78.29 s, pass 3] ARM 0/3/1/2
+  [cal 79.35 s, pass 3] WRIST 1/3/1/3
+  [cal 79.45 s, pass 3] WRIST 2/3/1/3
+  [cal 80.20 s, pass 3] FOREARM 3/3/0/3
+  [cal 80.25 s, pass 3] WRIST 1/3/1/3
+  [cal 80.40 s, pass 3] WRIST 0/3/1/3
+  [cal 85.45 s, pass 3] WRIST 1/3/1/3
+  [cal 85.45 s, pass 3] FOREARM 2/3/0/3
+  [cal 85.55 s, pass 3] WRIST 2/3/1/3
+  [cal 85.95 s, pass 3] WRIST 1/3/1/3
+  [cal 86.20 s, pass 3] WRIST 0/3/1/3
+  [cal 86.76 s, pass 3] FOREARM 1/3/0/3
+  [cal 87.66 s, pass 3] FOREARM 2/3/0/3
+  [cal 88.01 s, pass 3] WRIST 1/3/1/3
+  [cal 88.11 s, pass 3] WRIST 2/3/1/3
+  [cal 88.46 s, pass 3] WRIST 3/3/1/3
+  [cal 88.71 s, pass 3] WRIST 2/3/1/3
+  [cal 88.91 s, pass 3] WRIST 1/3/1/3
+  [cal 89.06 s, pass 3] FOREARM 3/3/0/3
+  [cal 89.41 s, pass 3] WRIST 0/3/1/3
+  [cal 89.76 s, pass 3] ARM 0/3/1/0
+  [cal 91.16 s, pass 3] ARM 1/3/1/0
+  [cal 91.26 s, pass 3] ARM 2/3/1/0
+  [cal 91.46 s, pass 3] ARM 3/3/1/0
+  [cal 91.86 s, pass 3] ARM 1/3/1/0
+  [cal 91.91 s, pass 3] ARM 0/3/1/0
+  [cal 92.31 s, pass 3] WRIST 1/3/1/3
+  [cal 92.41 s, pass 3] WRIST 2/3/1/3
+  [cal 92.61 s, pass 3] ARM 0/3/1/1
+  [cal 92.66 s, pass 3] FOREARM 2/3/0/3
+  [cal 92.91 s, pass 3] WRIST 1/3/1/3
+  [cal 93.01 s, pass 3] WRIST 0/3/1/3
+  [cal 94.47 s, pass 3] WRIST 1/3/1/3
+  [cal 94.62 s, pass 3] WRIST 2/3/1/3
+  [cal 94.77 s, pass 3] FOREARM 3/3/0/3
+  [cal 94.97 s, pass 3] WRIST 1/3/1/3
+  [cal 95.17 s, pass 3] WRIST 0/3/1/3
+  IMU calibration after (sys/gyro/accel/mag, 0-3):  ARM 0/3/1/1  WRIST 0/3/1/3  BASE 0/3/0/0  FOREARM 3/3/0/3
+=== pass 4/10 at 97.3 s
+IMU calibration sweep: 12 poses at speed 10. KEEP CLEAR OF THE ARM.
+  IMU calibration before (sys/gyro/accel/mag, 0-3):  ARM 0/3/1/1  WRIST 0/3/1/3  BASE 0/3/0/0  FOREARM 3/3/0/3
+  [cal 98.28 s, pass 4] WRIST 1/3/1/3
+  [cal 98.38 s, pass 4] WRIST 2/3/1/3
+  [cal 99.83 s, pass 4] WRIST 1/3/1/3
+  [cal 100.03 s, pass 4] WRIST 0/3/1/3
+  [cal 102.58 s, pass 4] WRIST 1/3/1/3
+  [cal 102.83 s, pass 4] WRIST 2/3/1/3
+  [cal 103.28 s, pass 4] WRIST 1/3/1/3
+  [cal 103.53 s, pass 4] WRIST 0/3/1/3
+  [cal 108.74 s, pass 4] WRIST 1/3/1/3
+  [cal 108.79 s, pass 4] FOREARM 2/3/0/3
+  [cal 108.84 s, pass 4] WRIST 2/3/1/3
+  [cal 109.24 s, pass 4] WRIST 1/3/1/3
+  [cal 109.59 s, pass 4] WRIST 0/3/1/3
+  [cal 110.94 s, pass 4] WRIST 1/3/1/3
+  [cal 111.19 s, pass 4] WRIST 2/3/1/3
+  [cal 111.35 s, pass 4] FOREARM 3/3/0/3
+  [cal 112.05 s, pass 4] WRIST 1/3/1/3
+  [cal 112.45 s, pass 4] WRIST 0/3/1/3
+  [cal 115.35 s, pass 4] ARM 0/3/1/2
+  [cal 115.45 s, pass 4] WRIST 1/3/1/3
+  [cal 115.60 s, pass 4] WRIST 2/3/1/3
+  [cal 115.95 s, pass 4] WRIST 1/3/1/3
+  [cal 115.95 s, pass 4] FOREARM 2/3/0/3
+  [cal 116.05 s, pass 4] WRIST 0/3/1/3
+  [cal 117.51 s, pass 4] WRIST 1/3/1/3
+  [cal 117.61 s, pass 4] WRIST 2/3/1/3
+  [cal 117.61 s, pass 4] FOREARM 2/3/1/3
+  [cal 117.91 s, pass 4] WRIST 1/3/1/3
+  [cal 117.91 s, pass 4] FOREARM 3/3/1/3
+  [cal 118.01 s, pass 4] WRIST 0/3/1/3
+  IMU calibration after (sys/gyro/accel/mag, 0-3):  ARM 0/3/1/2  WRIST 0/3/1/3  BASE 0/3/0/0  FOREARM 3/3/1/3
+=== pass 5/10 at 120.3 s
+IMU calibration sweep: 12 poses at speed 10. KEEP CLEAR OF THE ARM.
+  IMU calibration before (sys/gyro/accel/mag, 0-3):  ARM 0/3/1/2  WRIST 0/3/1/3  BASE 0/3/0/0  FOREARM 3/3/1/3
+  [cal 121.31 s, pass 5] WRIST 1/3/1/3
+  [cal 121.51 s, pass 5] WRIST 2/3/1/3
+  [cal 121.66 s, pass 5] WRIST 3/3/1/3
+  [cal 122.61 s, pass 5] WRIST 2/3/1/3
+  [cal 122.71 s, pass 5] WRIST 1/3/1/3
+  [cal 122.91 s, pass 5] WRIST 0/3/1/3
+  [cal 125.47 s, pass 5] WRIST 1/3/1/3
+  [cal 125.62 s, pass 5] WRIST 2/3/1/3
+  [cal 126.12 s, pass 5] WRIST 1/3/1/3
+  [cal 126.42 s, pass 5] WRIST 0/3/1/3
+  [cal 131.78 s, pass 5] WRIST 1/3/1/3
+  [cal 131.88 s, pass 5] FOREARM 2/3/1/3
+  [cal 131.93 s, pass 5] WRIST 2/3/1/3
+  [cal 132.33 s, pass 5] WRIST 1/3/1/3
+  [cal 132.78 s, pass 5] WRIST 0/3/1/3
+  [cal 134.09 s, pass 5] WRIST 1/3/1/3
+  [cal 134.39 s, pass 5] WRIST 2/3/1/3
+  [cal 134.54 s, pass 5] WRIST 3/3/1/3
+  [cal 134.54 s, pass 5] FOREARM 3/3/1/3
+  [cal 134.99 s, pass 5] WRIST 2/3/1/3
+  [cal 135.09 s, pass 5] WRIST 1/3/1/3
+  [cal 135.44 s, pass 5] WRIST 0/3/1/3
+  [cal 137.59 s, pass 5] ARM 1/3/1/2
+  [cal 137.84 s, pass 5] ARM 0/3/1/2
+  [cal 138.60 s, pass 5] WRIST 1/3/1/3
+  [cal 138.80 s, pass 5] WRIST 2/3/1/3
+  [cal 139.20 s, pass 5] WRIST 1/3/1/3
+  [cal 139.20 s, pass 5] FOREARM 2/3/1/3
+  [cal 139.30 s, pass 5] WRIST 0/3/1/3
+  [cal 139.65 s, pass 5] FOREARM 1/3/1/3
+  [cal 140.65 s, pass 5] WRIST 1/3/1/3
+  [cal 140.70 s, pass 5] FOREARM 2/3/1/3
+  [cal 140.75 s, pass 5] WRIST 2/3/1/3
+  [cal 141.00 s, pass 5] WRIST 1/3/1/3
+  [cal 141.10 s, pass 5] WRIST 0/3/1/3
+  [cal 141.10 s, pass 5] FOREARM 3/3/1/3
+  IMU calibration after (sys/gyro/accel/mag, 0-3):  ARM 0/3/1/2  WRIST 0/3/1/3  BASE 0/3/0/0  FOREARM 3/3/1/3
+=== pass 6/10 at 143.5 s
+IMU calibration sweep: 12 poses at speed 10. KEEP CLEAR OF THE ARM.
+  IMU calibration before (sys/gyro/accel/mag, 0-3):  ARM 0/3/1/2  WRIST 0/3/1/3  BASE 0/3/0/0  FOREARM 3/3/1/3
+  [cal 144.60 s, pass 6] WRIST 1/3/1/3
+  [cal 144.70 s, pass 6] WRIST 2/3/1/3
+  [cal 144.96 s, pass 6] WRIST 3/3/1/3
+  [cal 145.76 s, pass 6] WRIST 2/3/1/3
+  [cal 145.96 s, pass 6] WRIST 1/3/1/3
+  [cal 146.06 s, pass 6] WRIST 0/3/1/3
+  [cal 147.36 s, pass 6] ARM 1/3/1/2
+  [cal 147.56 s, pass 6] ARM 0/3/1/2
+  [cal 148.71 s, pass 6] WRIST 1/3/1/3
+  [cal 148.81 s, pass 6] WRIST 2/3/1/3
+  [cal 149.56 s, pass 6] WRIST 1/3/1/3
+  [cal 149.66 s, pass 6] WRIST 0/3/1/3
+  [cal 150.26 s, pass 6] ARM 0/3/1/0
+  [cal 152.07 s, pass 6] FOREARM 2/3/1/3
+  [cal 152.42 s, pass 6] FOREARM 3/3/1/3
+  [cal 154.67 s, pass 6] FOREARM 2/3/1/3
+  [cal 154.87 s, pass 6] WRIST 1/3/1/3
+  [cal 154.97 s, pass 6] WRIST 2/3/1/3
+  [cal 156.02 s, pass 6] WRIST 1/3/1/3
+  [cal 156.32 s, pass 6] ARM 0/3/1/1
+  [cal 157.22 s, pass 6] WRIST 2/3/1/3
+  [cal 157.47 s, pass 6] WRIST 3/3/1/3
+  [cal 157.77 s, pass 6] WRIST 2/3/1/3
+  [cal 157.97 s, pass 6] WRIST 1/3/1/3
+  [cal 158.17 s, pass 6] WRIST 0/3/1/3
+  [cal 158.37 s, pass 6] FOREARM 3/3/1/3
+  [cal 161.83 s, pass 6] WRIST 1/3/1/3
+  [cal 161.93 s, pass 6] WRIST 2/3/1/3
+  [cal 162.18 s, pass 6] FOREARM 2/3/1/3
+  [cal 162.28 s, pass 6] WRIST 1/3/1/3
+  [cal 162.38 s, pass 6] WRIST 0/3/1/3
+  [cal 163.63 s, pass 6] WRIST 1/3/1/3
+  [cal 164.08 s, pass 6] WRIST 0/3/1/3
+  [cal 164.13 s, pass 6] FOREARM 3/3/1/3
+  IMU calibration after (sys/gyro/accel/mag, 0-3):  ARM 0/3/1/1  WRIST 0/3/1/3  BASE 0/3/0/0  FOREARM 3/3/1/3
+=== pass 7/10 at 166.5 s
+IMU calibration sweep: 12 poses at speed 10. KEEP CLEAR OF THE ARM.
+  IMU calibration before (sys/gyro/accel/mag, 0-3):  ARM 0/3/1/1  WRIST 0/3/1/3  BASE 0/3/0/0  FOREARM 3/3/1/3
+  [cal 167.94 s, pass 7] WRIST 1/3/1/3
+  [cal 168.19 s, pass 7] WRIST 2/3/1/3
+  [cal 168.79 s, pass 7] WRIST 1/3/1/3
+  [cal 168.99 s, pass 7] WRIST 0/3/1/3
+  [cal 171.79 s, pass 7] WRIST 1/3/1/3
+  [cal 171.94 s, pass 7] WRIST 2/3/1/3
+  [cal 172.50 s, pass 7] WRIST 1/3/1/3
+  [cal 172.65 s, pass 7] WRIST 0/3/1/3
+  [cal 174.70 s, pass 7] ARM 0/3/1/2
+  [cal 175.05 s, pass 7] WRIST 1/3/1/3
+  [cal 175.10 s, pass 7] FOREARM 2/3/1/3
+  [cal 175.35 s, pass 7] WRIST 0/3/1/3
+  [cal 175.50 s, pass 7] FOREARM 3/3/1/3
+  [cal 177.75 s, pass 7] WRIST 1/3/1/3
+  [cal 177.75 s, pass 7] FOREARM 2/3/1/3
+  [cal 177.90 s, pass 7] WRIST 2/3/1/3
+  [cal 178.20 s, pass 7] WRIST 1/3/1/3
+  [cal 178.40 s, pass 7] WRIST 0/3/1/3
+  [cal 180.61 s, pass 7] WRIST 1/3/1/3
+  [cal 180.71 s, pass 7] WRIST 2/3/1/3
+  [cal 180.96 s, pass 7] WRIST 3/3/1/3
+  [cal 181.26 s, pass 7] FOREARM 3/3/1/3
+  [cal 181.36 s, pass 7] WRIST 2/3/1/3
+  [cal 181.76 s, pass 7] WRIST 1/3/1/3
+  [cal 181.91 s, pass 7] WRIST 0/3/1/3
+  [cal 184.51 s, pass 7] WRIST 1/3/1/3
+  [cal 184.66 s, pass 7] WRIST 2/3/1/3
+  [cal 184.86 s, pass 7] WRIST 1/3/1/3
+  [cal 184.96 s, pass 7] FOREARM 2/3/1/3
+  [cal 185.52 s, pass 7] FOREARM 1/3/1/3
+  [cal 185.67 s, pass 7] WRIST 0/3/1/3
+  [cal 186.47 s, pass 7] WRIST 1/3/1/3
+  [cal 186.72 s, pass 7] FOREARM 2/3/1/3
+  [cal 186.82 s, pass 7] WRIST 0/3/1/3
+  [cal 187.42 s, pass 7] FOREARM 3/3/1/3
+  IMU calibration after (sys/gyro/accel/mag, 0-3):  ARM 0/3/1/2  WRIST 0/3/1/3  BASE 0/3/0/0  FOREARM 3/3/1/3
+=== pass 8/10 at 189.6 s
+IMU calibration sweep: 12 poses at speed 10. KEEP CLEAR OF THE ARM.
+  IMU calibration before (sys/gyro/accel/mag, 0-3):  ARM 0/3/1/2  WRIST 0/3/1/3  BASE 0/3/0/0  FOREARM 3/3/1/3
+  [cal 197.93 s, pass 8] FOREARM 2/3/1/3
+  [cal 198.74 s, pass 8] FOREARM 3/3/1/3
+  [cal 200.74 s, pass 8] FOREARM 2/3/1/3
+  [cal 201.54 s, pass 8] WRIST 1/3/1/3
+  [cal 201.64 s, pass 8] WRIST 2/3/1/3
+  [cal 201.89 s, pass 8] FOREARM 1/3/1/3
+  [cal 201.94 s, pass 8] WRIST 3/3/1/3
+  [cal 202.49 s, pass 8] WRIST 2/3/1/3
+  [cal 203.44 s, pass 8] FOREARM 2/3/1/3
+  [cal 203.74 s, pass 8] WRIST 1/3/1/3
+  [cal 203.94 s, pass 8] WRIST 0/3/1/3
+  [cal 205.24 s, pass 8] FOREARM 3/3/1/3
+  [cal 206.70 s, pass 8] ARM 1/3/1/2
+  [cal 206.90 s, pass 8] ARM 2/3/1/2
+  [cal 207.20 s, pass 8] ARM 0/3/1/2
+  [cal 207.60 s, pass 8] FOREARM 2/3/1/3
+  [cal 208.30 s, pass 8] WRIST 1/3/1/3
+  [cal 208.40 s, pass 8] WRIST 2/3/1/3
+  [cal 208.90 s, pass 8] WRIST 1/3/1/3
+  [cal 208.95 s, pass 8] FOREARM 1/3/1/3
+  [cal 209.95 s, pass 8] WRIST 0/3/1/3
+  [cal 210.05 s, pass 8] FOREARM 2/3/1/3
+  [cal 210.70 s, pass 8] FOREARM 3/3/1/3
+  [cal 210.75 s, pass 8] ARM 0/3/1/0
+  IMU calibration after (sys/gyro/accel/mag, 0-3):  ARM 0/3/1/0  WRIST 0/3/1/3  BASE 0/3/0/0  FOREARM 3/3/1/3
+=== pass 9/10 at 212.7 s
+IMU calibration sweep: 12 poses at speed 10. KEEP CLEAR OF THE ARM.
+  IMU calibration before (sys/gyro/accel/mag, 0-3):  ARM 0/3/1/0  WRIST 0/3/1/3  BASE 0/3/0/0  FOREARM 3/3/1/3
+  [cal 217.01 s, pass 9] FOREARM 2/3/1/3
+  [cal 217.21 s, pass 9] WRIST 1/3/1/3
+  [cal 217.56 s, pass 9] WRIST 0/3/1/3
+  [cal 221.07 s, pass 9] ARM 0/3/1/1
+  [cal 222.27 s, pass 9] FOREARM 3/3/1/3
+  [cal 223.47 s, pass 9] FOREARM 2/3/1/3
+  [cal 224.27 s, pass 9] FOREARM 1/3/1/3
+  [cal 227.08 s, pass 9] FOREARM 2/3/1/3
+  [cal 229.23 s, pass 9] FOREARM 3/3/1/3
+  [cal 229.78 s, pass 9] ARM 1/3/1/1
+  [cal 229.98 s, pass 9] ARM 2/3/1/1
+  [cal 230.13 s, pass 9] ARM 3/3/1/1
+  [cal 230.23 s, pass 9] FOREARM 2/3/1/3
+  [cal 230.38 s, pass 9] ARM 0/3/1/1
+  [cal 231.18 s, pass 9] FOREARM 1/3/1/3
+  [cal 233.63 s, pass 9] FOREARM 2/3/1/3
+  IMU calibration after (sys/gyro/accel/mag, 0-3):  ARM 0/3/1/1  WRIST 0/3/1/3  BASE 0/3/0/0  FOREARM 2/3/1/3
+=== pass 10/10 at 235.8 s
+IMU calibration sweep: 12 poses at speed 10. KEEP CLEAR OF THE ARM.
+  IMU calibration before (sys/gyro/accel/mag, 0-3):  ARM 0/3/1/1  WRIST 0/3/1/3  BASE 0/3/0/0  FOREARM 2/3/1/3
+  [cal 239.65 s, pass 10] ARM 1/3/1/1
+  [cal 239.75 s, pass 10] ARM 2/3/1/1
+  [cal 240.00 s, pass 10] ARM 0/3/1/1
+  [cal 243.90 s, pass 10] ARM 0/3/1/2
+  [cal 245.91 s, pass 10] FOREARM 3/3/1/3
+  [cal 246.41 s, pass 10] FOREARM 2/3/1/3
+  [cal 247.01 s, pass 10] FOREARM 1/3/1/3
+  [cal 248.51 s, pass 10] FOREARM 0/3/1/3
+  [cal 249.31 s, pass 10] FOREARM 1/3/1/3
+  [cal 250.81 s, pass 10] FOREARM 2/3/1/3
+  [cal 252.72 s, pass 10] ARM 1/3/1/2
+  [cal 252.92 s, pass 10] ARM 2/3/1/2
+  [cal 253.07 s, pass 10] ARM 3/3/1/2
+  [cal 253.37 s, pass 10] ARM 0/3/1/2
+  [cal 254.37 s, pass 10] FOREARM 1/3/1/3
+  [cal 255.32 s, pass 10] FOREARM 0/3/1/3
+  [cal 256.17 s, pass 10] FOREARM 1/3/1/3
+  [cal 256.77 s, pass 10] FOREARM 2/3/1/3
+  IMU calibration after (sys/gyro/accel/mag, 0-3):  ARM 0/3/1/2  WRIST 0/3/1/3  BASE 0/3/0/0  FOREARM 2/3/1/3
+Done after 259.1 s

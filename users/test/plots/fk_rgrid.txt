@@ -1,0 +1,28 @@
+== R tilt 1 heading 1 (deg^2)
+  logs/live_quat_clean164.:   1.000 s outage: rms 1.051  worst 5.905   J1..J5 0.836 0.755 1.202 1.076 1.285
+  logs/live_quat_clean164.:   5.000 s outage: rms 1.495  worst 7.471   J1..J5 1.129 1.168 1.409 1.183 2.270
+  logs/live_quat_clean164.:   still jitter 68.508 mdeg/step | IMU update time 2.531 us per packet | rejected 0
+  logs/gyro_sweep_imuplus.:   1.000 s outage: rms 0.551  worst 3.677   J1..J5 0.383 0.606 0.707 0.600 0.378
+  logs/gyro_sweep_imuplus.:   5.000 s outage: rms 0.814  worst 7.637   J1..J5 0.446 0.657 1.096 1.079 0.561
+  logs/gyro_sweep_imuplus.:   still jitter 15.348 mdeg/step | IMU update time 2.540 us per packet | rejected 1
+== R tilt 3 heading 3 (deg^2)
+  logs/live_quat_clean164.:   1.000 s outage: rms 0.983  worst 5.896   J1..J5 0.861 0.772 1.194 1.054 0.978
+  logs/live_quat_clean164.:   5.000 s outage: rms 1.432  worst 7.122   J1..J5 1.145 1.201 1.454 1.189 1.993
+  logs/live_quat_clean164.:   still jitter 65.257 mdeg/step | IMU update time 2.541 us per packet | rejected 0
+  logs/gyro_sweep_imuplus.:   1.000 s outage: rms 0.582  worst 3.762   J1..J5 0.416 0.631 0.749 0.649 0.376
+  logs/gyro_sweep_imuplus.:   5.000 s outage: rms 0.833  worst 7.723   J1..J5 0.462 0.685 1.125 1.111 0.534
+  logs/gyro_sweep_imuplus.:   still jitter 14.765 mdeg/step | IMU update time 2.566 us per packet | rejected 0
+== R tilt 1 heading 10 (deg^2)
+  logs/live_quat_clean164.:   1.000 s outage: rms 1.302  worst 5.918   J1..J5 1.041 0.755 1.202 1.078 2.054
+  logs/live_quat_clean164.:   5.000 s outage: rms 1.529  worst 7.951   J1..J5 1.199 1.169 1.411 1.186 2.342
+  logs/live_quat_clean164.:   still jitter 77.976 mdeg/step | IMU update time 2.527 us per packet | rejected 0
+  logs/gyro_sweep_imuplus.:   1.000 s outage: rms 0.583  worst 3.676   J1..J5 0.469 0.606 0.708 0.601 0.499
+  logs/gyro_sweep_imuplus.:   5.000 s outage: rms 0.822  worst 7.636   J1..J5 0.496 0.657 1.096 1.079 0.575
+  logs/gyro_sweep_imuplus.:   still jitter 15.803 mdeg/step | IMU update time 2.567 us per packet | rejected 0
+== R tilt 10 heading 10 (deg^2)
+  logs/live_quat_clean164.:   1.000 s outage: rms 0.974  worst 5.609   J1..J5 0.912 0.819 1.180 1.042 0.872
+  logs/live_quat_clean164.:   5.000 s outage: rms 1.390  worst 6.785   J1..J5 1.159 1.284 1.543 1.230 1.666
+  logs/live_quat_clean164.:   still jitter 63.841 mdeg/step | IMU update time 2.529 us per packet | rejected 0
+  logs/gyro_sweep_imuplus.:   1.000 s outage: rms 0.648  worst 3.959   J1..J5 0.469 0.680 0.829 0.745 0.419
+  logs/gyro_sweep_imuplus.:   5.000 s outage: rms 0.872  worst 7.963   J1..J5 0.491 0.742 1.178 1.172 0.504
+  logs/gyro_sweep_imuplus.:   still jitter 14.359 mdeg/step | IMU update time 2.530 us per packet | rejected 0

@@ -1,0 +1,7 @@
+gyro_sweep_imuplus.csv: proposal ArmKF replays (IMU angle lag 31 ms, gyro lag 26 ms, r_gyro 0.3)
+filter                    next-enc   speed  outage  worst still-spd   outage per joint J1..J5
+                               deg   deg/s     deg    deg     deg/s
+encoders only                0.253    3.58   4.101  29.01       nan    4.29  4.96  4.00  3.37  3.70
++ IMU angles (now)           0.257    3.61   0.628   4.47       nan    0.50  0.77  0.66  0.67  0.50
++ IMU angles + gyro          0.256    3.61   0.603   4.40       nan    0.47  0.75  0.64  0.63  0.47
++ gyro only                  0.253    3.59   1.464   7.73       nan    1.53  1.73  1.37  1.23  1.41

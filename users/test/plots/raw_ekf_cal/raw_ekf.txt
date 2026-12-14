@@ -1,0 +1,8 @@
+gyro_sweep_raw.csv: raw-sensor EKF replay, CALIBRATED start (logs/raw_mounts.npy)  (q_acc=300000 q_bg=0.001 q_k=1e-07 q_ba=0.0001 q_tl=1e-06 bg0=0.5 k0=0.05 ba0=0.5 tl0=2 r_gyro=1.5 r_acc=0.5 acc_motion=0.05 r_enc=0.05 enc_lag=0.02 imu_lag=0.005 nis_gate=200 ba0_cal=0.15 k0_cal=0.01)
+filter                   track  outage  worst   outage J1..J5          IMU packets rejected
+encoders only            0.421   3.943  29.31    4.07  5.71  3.20  2.88  3.16
+raw IMU EKF              0.352   0.990  12.40    0.35  1.01  0.77  0.61  1.67   8/6218
+
+learned (end of run, no outages): gyro bias [deg/s] arm [-0.14 -0.18 -0.07]  fore [-0.08 -0.02 -0.14]  wrist [-0.02  0.   -0.07]
+  link gain J2/J3/J4 1.094 1.063 1.027   accel bias [m/s^2] arm [ 0.06  0.13 -0.11]  fore [-0.05 -2.   -0.16]  wrist [-0.17 -0.75 -0.06]   base tilt [0.38 0.73] deg
+(82 s)

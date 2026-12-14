@@ -1,0 +1,11 @@
+308 s, 72 s of dropouts; IMU reading age median 39 ms, encoder age median 1 ms
+armkf  dropout while moving: 1st second rms 0.836 | all 3 s rms 0.823 worst 4.96 | J1..J5 [0.77 0.94 0.81 0.71 0.85] | full filter vs encoders rms 0.396
+        still jitter 10.1 mdeg/step
+armkfnogyro dropout while moving: 1st second rms 0.913 | all 3 s rms 0.985 worst 5.34 | J1..J5 [0.8  0.96 1.02 0.99 1.13] | full filter vs encoders rms nan
+ekf    dropout while moving: 1st second rms 0.779 | all 3 s rms 0.841 worst 4.79 | J1..J5 [0.7  0.86 0.82 0.7  1.06] | full filter vs encoders rms 0.398
+        still jitter 10.6 mdeg/step
+ukf    dropout while moving: 1st second rms 0.779 | all 3 s rms 0.841 worst 4.79 | J1..J5 [0.7  0.86 0.82 0.7  1.06] | full filter vs encoders rms 0.398
+        still jitter 10.6 mdeg/step
+ekfnogyro dropout while moving: 1st second rms 0.855 | all 3 s rms 0.955 worst 5.19 | J1..J5 [0.71 0.91 1.06 0.92 1.13] | full filter vs encoders rms nan
+EKF end: heading drift psi [-0.55  0.3   0.92]  backlash width b [ 0.06  0.04 -0.48]  IMU tilt c [-0.63 -0.92 -0.33]
+EKF link - encoder (what the IMUs change in the state): rms [0.32 0.22 0.27 0.3  0.29]  max [1.64 1.63 1.36 1.25 1.96]

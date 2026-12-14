@@ -1,0 +1,13 @@
+logs/track_sim_pid.csv run 1: experiment joint RMSE J1-J5 [ 0.    5.04 10.73  5.69  0.  ] deg | all 5.88 | z error RMSE 7.03 mm (enc 7.22) max 10.73 | whole run joint RMSE 5.99
+logs/track_sim_secant.csv run 1: experiment joint RMSE J1-J5 [0.   3.3  7.11 3.8  0.  ] deg | all 3.90 | z error RMSE 4.78 mm (enc 5.02) max 7.00 | whole run joint RMSE 3.97
+logs/track_arm_pid.csv run 1: experiment joint RMSE J1-J5 [ 0.25  5.18 10.84  5.82  0.16] deg | all 5.97 | z error RMSE 7.00 mm (enc 7.13) max 10.94 | whole run joint RMSE 6.08
+logs/track_arm_pid.csv run 2: experiment joint RMSE J1-J5 [ 0.25  5.16 10.84  5.82  0.16] deg | all 5.97 | z error RMSE 7.02 mm (enc 7.13) max 10.74 | whole run joint RMSE 6.07
+logs/track_arm_pid.csv run 3: experiment joint RMSE J1-J5 [ 0.25  5.16 10.84  5.82  0.18] deg | all 5.97 | z error RMSE 7.02 mm (enc 7.12) max 10.72 | whole run joint RMSE 6.06
+logs/track_arm_secant.csv run 1: experiment joint RMSE J1-J5 [ 0.83  4.19  6.44 10.7   3.64] deg | all 6.12 | z error RMSE 12.63 mm (enc 12.69) max 15.69 | whole run joint RMSE 5.69
+logs/track_arm_secant.csv run 2: experiment joint RMSE J1-J5 [0.62 3.09 6.57 8.54 3.18] deg | all 5.22 | z error RMSE 6.65 mm (enc 6.69) max 9.76 | whole run joint RMSE 5.00
+logs/track_arm_secant.csv run 3: experiment joint RMSE J1-J5 [0.61 3.23 6.5  7.66 2.76] deg | all 4.89 | z error RMSE 6.27 mm (enc 6.33) max 9.25 | whole run joint RMSE 4.77
+Gazebo pid    (5 runs): joint RMSE J1-J5 [0.72 1.68 1.91 4.44 0.47] deg, all 2.32 (runs 2.02-2.96)
+Gazebo secant (5 runs): joint RMSE J1-J5 [0.38 0.81 1.19 2.6  0.25] deg, all 1.35 (runs 0.95-1.63)
+logs/track_arm_secant_enc.csv run 1: experiment joint RMSE J1-J5 [2.23 3.09 6.64 8.63 2.67] deg | all 5.29 | z error RMSE 6.68 mm (enc 6.72) max 9.57 | whole run joint RMSE 5.08
+logs/track_arm_secant_enc.csv run 2: experiment joint RMSE J1-J5 [2.29 3.19 6.69 8.57 2.62] deg | all 5.30 | z error RMSE 6.41 mm (enc 6.48) max 9.82 | whole run joint RMSE 5.07
+logs/track_arm_secant_enc.csv run 3: experiment joint RMSE J1-J5 [1.94 3.17 6.71 8.1  2.51] deg | all 5.11 | z error RMSE 6.01 mm (enc 6.08) max 9.31 | whole run joint RMSE 4.94

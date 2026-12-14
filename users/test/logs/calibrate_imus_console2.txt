@@ -1,0 +1,48 @@
+Using arm port /dev/serial/by-id/usb-1a86_USB_Serial-if00-port0 -> /dev/ttyUSB1
+Using IMU port /dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0 -> /dev/ttyUSB0
+Waiting for IO thread to fetch initial encoder data... Success!
+Dynamically tared IMUs to current encoder positions.
+RobotInterface successfully started dual-thread execution.
+going to 0 (speed 10). KEEP CLEAR OF THE ARM
+IMU calibration sweep: 20 poses at speed 10, until the gyros and the arm/wrist/forearm accelerometers are calibrated (max 4 passes). KEEP CLEAR OF THE ARM.
+  IMU calibration before (sys/gyro/accel/mag, 0-3):  ARM 0/3/1/0  WRIST 0/3/3/0  BASE 0/3/0/0  FOREARM 0/3/1/0
+ESP32: CAL: ARM saved, saved: gyro (new now: gyro)
+ESP32: CAL: WRIST saved, saved: accel gyro (new now: accel gyro)
+ESP32: CAL: BASE saved, saved: gyro (new now: gyro)
+ESP32: CAL: FOREARM saved, saved: gyro (new now: gyro)
+  Pose not reached within 30 s, continuing.
+  Pose not reached within 30 s, continuing.
+  Pose not reached within 30 s, continuing.
+  Pose not reached within 30 s, continuing.
+  pass 1: gyro/accel ARM 3/1 WRIST 3/3 BASE 3/- FOREARM 3/0
+  Pose not reached within 30 s, continuing.
+  Pose not reached within 30 s, continuing.
+ESP32: CAL: ARM saved, saved: accel gyro (new now: accel gyro)
+ESP32: CAL: WRIST saved, saved: accel gyro (new now: accel gyro)
+ESP32: CAL: BASE saved, saved: gyro (new now: gyro)
+ESP32: CAL: FOREARM saved, saved: gyro (new now: gyro)
+  Pose not reached within 30 s, continuing.
+  Pose not reached within 30 s, continuing.
+  Pose not reached within 30 s, continuing.
+  pass 2: gyro/accel ARM 3/3 WRIST 3/3 BASE 3/- FOREARM 3/0
+  (still calibrating; each pass ~1 min)
+  Pose not reached within 30 s, continuing.
+  Pose not reached within 30 s, continuing.
+  Pose not reached within 30 s, continuing.
+  Pose not reached within 30 s, continuing.
+  Pose not reached within 30 s, continuing.
+  pass 3: gyro/accel ARM 3/3 WRIST 3/3 BASE 3/- FOREARM 3/0
+  Pose not reached within 30 s, continuing.
+  Pose not reached within 30 s, continuing.
+  Pose not reached within 30 s, continuing.
+  Pose not reached within 30 s, continuing.
+  Pose not reached within 30 s, continuing.
+  pass 4: gyro/accel ARM 3/3 WRIST 3/3 BASE 3/- FOREARM 3/0
+IMU WARNING: not every gyro/accelerometer reached calibration level 3; only the calibrated parts are saved.
+  IMU calibration after (sys/gyro/accel/mag, 0-3):  ARM 0/3/3/0  WRIST 0/3/3/0  BASE 0/3/0/0  FOREARM 0/3/0/0
+ESP32: CAL: ARM saved, saved: accel gyro (new now: accel gyro)
+ESP32: CAL: WRIST saved, saved: accel gyro (new now: accel gyro)
+ESP32: CAL: BASE saved, saved: gyro (new now: gyro)
+ESP32: CAL: FOREARM saved, saved: gyro (new now: gyro)
+Dynamically tared IMUs to current encoder positions.
+done

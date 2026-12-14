@@ -1,0 +1,16 @@
+    0%     3e+05      0.276          1.154           3.94              3.14           0.16        29.92
+   10%     1e+05      0.398          0.420           4.59              3.84           0.28         5.75
+   20%     1e+05      0.447          0.305           4.76              3.98           0.34         5.64
+   30%     1e+05      0.477          0.247           4.90              4.08           0.38         5.56
+   40%     1e+05      0.501          0.213           5.03              4.18           0.41         5.49
+   50%     3e+05      0.520          0.190           4.89              3.82           0.51         5.17
+   60%     3e+05      0.543          0.172           4.98              3.87           0.53         5.11
+   70%     3e+05      0.574          0.159           5.08              3.93           0.55         5.04
+   80%     3e+05      0.621          0.152           5.18              3.99           0.58         4.94
+   90%     3e+05      0.703          0.150           5.30              4.07           0.60         4.79
+  100%     3e+05      1.171          0.156           5.45              4.19           0.64         4.65
+IMU weight sweep, encoder + ESP32-timed IMU (IMU time moved back 0 ms), constant-velocity Kalman filter (no command guess)
+log live_kf_ts.csv: 28 s, 563 encoder readings, 1411 IMU packets
+all numbers rms over J1..J5 while moving, unless noted
+ w(IMU)  q_a    pred-next-enc  pred-next-IMU  speed vs enc-ref  speed vs IMU-ref  still-speed  outage-worst
+         deg2/s3   deg (50 ms)    deg (20 ms)     deg/s            deg/s             deg/s        deg

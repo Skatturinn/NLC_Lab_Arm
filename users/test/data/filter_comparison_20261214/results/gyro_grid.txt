@@ -1,0 +1,23 @@
+IMU angles only  lag  25 ms r_gyro  0.3 acc   300 | next-enc 0.267 deg  speed 3.65 deg/s  outage 0.606 deg  worst 4.36 | outage J1..J5 0.52 0.71 0.64 0.63 0.49
++ gyro           lag  15 ms r_gyro  0.3 acc   100 | next-enc 0.314 deg  speed 4.93 deg/s  outage 0.597 deg  worst 4.47 | outage J1..J5 0.54 0.83 0.52 0.50 0.51
++ gyro           lag  15 ms r_gyro  0.3 acc   300 | next-enc 0.269 deg  speed 4.32 deg/s  outage 0.567 deg  worst 4.65 | outage J1..J5 0.52 0.80 0.50 0.48 0.46
++ gyro           lag  15 ms r_gyro  0.3 acc  1000 | next-enc 0.256 deg  speed 3.68 deg/s  outage 0.519 deg  worst 4.16 | outage J1..J5 0.45 0.69 0.51 0.48 0.40
++ gyro           lag  15 ms r_gyro  3.0 acc   100 | next-enc 0.306 deg  speed 4.87 deg/s  outage 0.594 deg  worst 4.50 | outage J1..J5 0.54 0.83 0.51 0.50 0.51
++ gyro           lag  15 ms r_gyro  3.0 acc   300 | next-enc 0.268 deg  speed 4.30 deg/s  outage 0.566 deg  worst 4.65 | outage J1..J5 0.52 0.80 0.50 0.48 0.46
++ gyro           lag  15 ms r_gyro  3.0 acc  1000 | next-enc 0.256 deg  speed 3.68 deg/s  outage 0.519 deg  worst 4.16 | outage J1..J5 0.45 0.69 0.51 0.48 0.40
++ gyro           lag  15 ms r_gyro 10.0 acc   100 | next-enc 0.294 deg  speed 4.74 deg/s  outage 0.588 deg  worst 4.55 | outage J1..J5 0.54 0.82 0.51 0.49 0.50
++ gyro           lag  15 ms r_gyro 10.0 acc   300 | next-enc 0.267 deg  speed 4.26 deg/s  outage 0.563 deg  worst 4.64 | outage J1..J5 0.52 0.79 0.50 0.47 0.46
++ gyro           lag  15 ms r_gyro 10.0 acc  1000 | next-enc 0.256 deg  speed 3.67 deg/s  outage 0.519 deg  worst 4.16 | outage J1..J5 0.45 0.69 0.51 0.48 0.40
++ gyro           lag  25 ms r_gyro  0.3 acc   100 | next-enc 0.300 deg  speed 4.80 deg/s  outage 0.591 deg  worst 4.53 | outage J1..J5 0.54 0.83 0.51 0.50 0.50
++ gyro           lag  25 ms r_gyro  0.3 acc   300 | next-enc 0.261 deg  speed 4.07 deg/s  outage 0.550 deg  worst 4.58 | outage J1..J5 0.50 0.77 0.49 0.47 0.44
++ gyro           lag  25 ms r_gyro  0.3 acc  1000 | next-enc 0.259 deg  speed 3.64 deg/s  outage 0.525 deg  worst 4.11 | outage J1..J5 0.45 0.68 0.54 0.51 0.41
++ gyro           lag  25 ms r_gyro  3.0 acc   100 | next-enc 0.295 deg  speed 4.75 deg/s  outage 0.589 deg  worst 4.54 | outage J1..J5 0.54 0.82 0.51 0.49 0.50
++ gyro           lag  25 ms r_gyro  3.0 acc   300 | next-enc 0.260 deg  speed 4.06 deg/s  outage 0.549 deg  worst 4.57 | outage J1..J5 0.50 0.77 0.49 0.47 0.44
++ gyro           lag  25 ms r_gyro  3.0 acc  1000 | next-enc 0.259 deg  speed 3.64 deg/s  outage 0.525 deg  worst 4.11 | outage J1..J5 0.45 0.68 0.54 0.51 0.41
++ gyro           lag  25 ms r_gyro 10.0 acc   100 | next-enc 0.287 deg  speed 4.65 deg/s  outage 0.584 deg  worst 4.58 | outage J1..J5 0.53 0.82 0.51 0.49 0.50
++ gyro           lag  25 ms r_gyro 10.0 acc   300 | next-enc 0.260 deg  speed 4.04 deg/s  outage 0.547 deg  worst 4.56 | outage J1..J5 0.50 0.77 0.49 0.46 0.44
++ gyro           lag  25 ms r_gyro 10.0 acc  1000 | next-enc 0.259 deg  speed 3.64 deg/s  outage 0.525 deg  worst 4.11 | outage J1..J5 0.45 0.68 0.54 0.51 0.41
++ gyro           lag  15 ms r_gyro  3.0 acc  1000 | next-enc 0.256 deg  speed 3.68 deg/s  outage 0.519 deg  worst 4.16 | outage J1..J5 0.45 0.69 0.51 0.48 0.40
++ gyro           lag  15 ms r_gyro  3.0 acc  2000 | next-enc 0.262 deg  speed 3.63 deg/s  outage 0.543 deg  worst 4.14 | outage J1..J5 0.46 0.68 0.57 0.54 0.43
++ gyro           lag  15 ms r_gyro  3.0 acc  5000 | next-enc 0.266 deg  speed 3.64 deg/s  outage 0.589 deg  worst 4.30 | outage J1..J5 0.50 0.70 0.62 0.61 0.47
++ gyro           lag  10 ms r_gyro  3.0 acc  2000 | next-enc 0.260 deg  speed 3.64 deg/s  outage 0.532 deg  worst 4.12 | outage J1..J5 0.45 0.68 0.55 0.52 0.41

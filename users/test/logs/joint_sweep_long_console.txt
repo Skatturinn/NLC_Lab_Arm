@@ -1,0 +1,22 @@
+Using arm port /dev/serial/by-id/usb-1a86_USB_Serial-if00-port0 -> /dev/ttyUSB0
+Using IMU port /dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0 -> /dev/ttyUSB2
+Waiting for IO thread to fetch initial encoder data... Success!
+Dynamically tared IMUs to current encoder positions.
+RobotInterface successfully started dual-thread execution.
+going to 0 (speed 10). KEEP CLEAR OF THE ARM
+
+=== 30 deg sweeps: each joint, speeds 5 and 10, 5 times each ===
+  J1 speed 5: 5 x (0 -> 30 -> 0)
+  J1 speed 10: 5 x (0 -> 30 -> 0)
+  J2 speed 5: 5 x (0 -> 30 -> 0)
+  J2 speed 10: 5 x (0 -> 30 -> 0)
+IMU WARNING: J5 IMU angle disagrees with the encoder by more than 5 deg (heading snap or IMU fault). It is not being used. Call CalibrateImus() when the arm can move safely.
+  J3 speed 5: 5 x (0 -> 30 -> 0)
+  J3 speed 10: 5 x (0 -> 30 -> 0)
+  J4 speed 5: 5 x (0 -> 30 -> 0)
+  J4 speed 10: 5 x (0 -> 30 -> 0)
+  J5 speed 5: 5 x (0 -> 30 -> 0)
+  J5 speed 10: 5 x (0 -> 30 -> 0)
+  J6 speed 5: 5 x (0 -> 30 -> 0)
+  J6 speed 10: 5 x (0 -> 30 -> 0)
+done

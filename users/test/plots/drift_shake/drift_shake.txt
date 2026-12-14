@@ -1,0 +1,31 @@
+DRIFT: IMU joint angle - encoder [deg], mean over each window (J1..J5)
+  right after tare (first 5 s quiet)   -0.01    0.00   -0.01   -0.04   -0.10   | mean |.| 0.03
+  after 60 s quiet                     -0.15    0.11   -0.15   -0.09   -0.08   | mean |.| 0.12
+  after tap + quiet (2.5 min)          -1.03    0.23   -0.69    0.26    0.42   | mean |.| 0.53
+  home after round trip 1              -1.58    0.26   -0.55    0.32    0.50   | mean |.| 0.64
+  home after round trip 2              -1.45    0.29   -0.56    0.40    0.59   | mean |.| 0.66
+  home after round trip 3              -1.78   -0.06   -0.15    0.12    0.96   | mean |.| 0.61
+  home after round trip 4              -1.96    0.16   -0.31   -0.00    1.23   | mean |.| 0.73
+  home after round trip 5              -2.07   -0.25    0.26   -0.34    1.19   | mean |.| 0.82
+  drift rate in the 60 s quiet [deg/min]  -0.160   0.141  -0.196  -0.104   0.132
+  learned IMU offset at the end         -2.07   -0.25    0.26   -0.33    1.20
+
+SHAKE: quiet (phase 1) vs TAP (phase 2) vs quiet again (phase 3)
+  linear acceleration std [m/s^2], magnitude      arm   wrist    base    fore
+    quiet                                          0.023   0.051   0.013   0.027
+    TAP                                            0.180   0.221   0.067   0.208
+    quiet again                                    0.077   0.085   0.022   0.083
+  joint wobble (0.5 s high-pass) rms [deg]           J1      J2      J3      J4      J5
+    quiet        IMU       0.003   0.002   0.003   0.003   0.005
+    quiet        encoder   0.000   0.000   0.000   0.000   0.000
+    TAP          IMU       0.058   0.018   0.013   0.015   0.086
+    TAP          encoder   0.053   0.000   0.000   0.000   0.077
+    quiet again  IMU       0.015   0.007   0.008   0.009   0.015
+    quiet again  encoder   0.007   0.000   0.000   0.000   0.015
+  speed while still, rms [deg/s]                     J1      J2      J3      J4      J5
+    quiet        IMU packet-to-packet    0.11    0.07    0.11    0.15    0.23
+    quiet        filter (30% IMU)        0.01    0.01    0.02    0.02    0.02
+    TAP          IMU packet-to-packet    1.67    0.69    0.52    0.64    2.83
+    TAP          filter (30% IMU)        0.87    0.04    0.05    0.04    1.26
+    quiet again  IMU packet-to-packet    0.64    0.29    0.34    0.38    0.78
+    quiet again  filter (30% IMU)        0.12    0.03    0.06    0.05    0.25

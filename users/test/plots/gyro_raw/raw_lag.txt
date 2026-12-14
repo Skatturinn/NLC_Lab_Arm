@@ -1,0 +1,13 @@
+RAW BNO055 (ACCGYRO, gyro 32 Hz / accel 62.5 Hz filters) delay behind the encoders, 100 ms angle change
+joint           signal moves  best ms        95% CI ms    RMSE   gain
+   J1         gyro arm    33    -11.8   [ -18.0,  -4.0]   0.384  0.985
+   J2         gyro arm    12     26.3   [  19.0,  35.0]   0.397  1.076
+   J2   accel tilt arm    12     57.7   [  50.0,  72.1]   3.157  1.132
+   J3        gyro fore    12    -23.9   [ -30.0, -10.0]   0.390  1.068
+   J3  accel tilt fore    12      7.0   [ -10.0,  13.0]   3.296  1.029
+   J4       gyro wrist    12    -22.8   [ -24.0, -21.0]   0.205  1.054
+   J4 accel tilt wrist    12     12.2   [   4.0,  18.0]   1.658  1.177
+   J5       gyro wrist    20    -30.0   [ -32.0, -28.0]   0.219  1.000
+
+At rest: gyro bias [deg/s] / noise std  arm [-0.14 -0.21  0.07] / 1.952  wrist [-0.07 -0.19 -0.07] / 2.408  base [-0.01 -0.23 -0.09] / 0.110  fore [-0.27  0.   -0.18] / 2.181
+At rest: |accel| [m/s^2] mean / noise std  arm 9.926 / 0.586  wrist 9.083 / 1.047  base 10.310 / 0.016  fore 10.084 / 0.844
