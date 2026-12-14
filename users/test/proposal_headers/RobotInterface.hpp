@@ -20,6 +20,7 @@
 #include "ImuJoints.hpp"
 #include "ArmEstimator.hpp"
 #include "BaseInterface.hpp"
+#include "BaseEstimator.hpp"
 #include "port_discovery.hpp"
 
 // ============================================================================
@@ -155,6 +156,25 @@ struct RobotState {
     int base_pwm_left = 0, base_pwm_right = 0;  // PWM the Pi applied (after its ramp), -100..100
     uint8_t base_status = 0;                 // bit0 Pi watchdog timed out, bit1 braking
     long base_packets = 0, base_lost = 0;    // telemetry packets received / missing
+
+    // Mobile base pose (BaseEstimator.hpp: base IMU + wheel encoders + stops). World frame = where the cart was
+    // when Start() ran: x forward, z up. All in the ARM BASE frame (cart forward = arm base +x).
+    bool base_state_valid = false;
+    Eigen::Vector3d base_pos = Eigen::Vector3d::Zero();                        // [m] (z stays 0: flat floor)
+    Eigen::Quaterniond base_orientation = Eigen::Quaterniond::Identity();      // heading from the gyro, roll/pitch from the base IMU
+    double base_heading_deg = 0.0, base_roll_deg = 0.0, base_pitch_deg = 0.0;
+    double base_speed = 0.0;              // [m/s] forward
+    Eigen::Vector3d base_velocity = Eigen::Vector3d::Zero();                   // [m/s] in the world frame
+    double base_accel = 0.0;              // [m/s^2] forward, IMU with its bias removed
+    double base_yaw_rate_dps = 0.0;       // [deg/s] gyro with its bias removed
+    double base_accel_bias = 0.0, base_gyro_bias_dps = 0.0;                   // learned at every stop
+    bool base_still = false;              // PWM 0 and wheels still for 0.3 s (zero-velocity update active)
+    double base_wheel_speed = 0.0;        // [m/s] back wheels alone (diagnostics)
+
+    // End effector in the WORLD frame = base pose * forward kinematics (cartesian_pos / _orientation are in the arm
+    // base frame). Equal to the arm-frame values when the base is not running.
+    Eigen::Vector3d ee_world_pos = Eigen::Vector3d::Zero();
+    Eigen::Quaterniond ee_world_orientation = Eigen::Quaterniond::Identity();
 };
 
 
@@ -169,6 +189,7 @@ struct RobotStartOptions {
     bool base = true;            // cart Pi link + BaseInterface thread. Missing Pi = warning, not an error
     bool calibrate_imus = true;  // IMU calibration sweep (moves the arm) instead of a plain tare
     std::string base_port = "/dev/ttyGS0";  // Jetson USB-C device port; the Pi sees it as /dev/ttyACM0
+    bool init_gripper = true;    // send the claw its init (0x38) at Start; it can move the claw, so false keeps a held cube
 };
 
 class RobotInterface {
@@ -178,6 +199,90 @@ private:
     ArmEstimator estimator_; // EKF + gyro joint state, its own 100 Hz thread (ArmEstimator.hpp)
     base::BaseInterface base_; // mobile base: commands to the cart Pi at 50 Hz + its encoder telemetry (own thread)
     bool arm_on_ = false, imus_on_ = false, base_on_ = false;  // what Start() started
+
+    // Base estimator thread (100 Hz): BaseEstimator fed by the base IMU (ESP32 slot 2) and the wheel telemetry.
+    std::thread base_est_thread_;
+    std::atomic<bool> base_est_running_{false};
+    std::mutex base_state_mutex_;
+    struct BaseOut {
+        bool valid = false; double x = 0, y = 0, psi = 0, v = 0, a = 0, r = 0, ba = 0, bg = 0, roll = 0, pitch = 0, vw = 0;
+        bool still = false;
+    } base_out_;
+    double base_imu_lag_s_ = 0.045;  // BNO055 linear acceleration trails the wheels by ~45 ms (measured 2026-12-14)
+public:
+    bool base_level_at_start = true;  // zero the base IMU's roll / pitch at Start() (set false on a known slope)
+private:
+
+    // Base IMU: its -z axis is cart forward, +y is up (kImuMount[2] maps sensor -> arm base frame). The BNO055
+    // quaternion (sensor -> gravity-aligned world) gives the base tilt; heading comes from the filter.
+    static void BaseTilt(const std::array<double, 4>& q_sensor, const imujoints::Quat& mount, double& roll, double& pitch) {
+        const Eigen::Matrix3d R_ws = Eigen::Quaterniond(q_sensor[0], q_sensor[1], q_sensor[2], q_sensor[3]).normalized().toRotationMatrix();
+        const Eigen::Matrix3d M = Eigen::Quaterniond(mount[0], mount[1], mount[2], mount[3]).normalized().toRotationMatrix();
+        const Eigen::Matrix3d R_wb = R_ws * M.transpose();   // base frame -> gravity-aligned world
+        pitch = std::asin(std::max(-1.0, std::min(1.0, -R_wb(2, 0))));
+        roll = std::atan2(R_wb(2, 1), R_wb(2, 2));
+    }
+
+    void BaseEstimatorThread() {
+        BaseEstimator f;
+        const auto interval = std::chrono::milliseconds(10);
+        auto next = std::chrono::steady_clock::now(), last = next;
+        uint32_t last_esp = 0; long last_pkt = -1; double last_pos = 0, last_pi = 0, v_wheel = 0;
+        double a_meas = 0, r_meas = 0, still_since = 0, a_sum = 0; int a_n = 0;
+        // Tilt tare: the cart is assumed level when Start() runs, so the base IMU's roll / pitch at that moment
+        // (mounting tilt + BNO tilt error, +2.6 / -3.0 deg on 2026-12-14) is subtracted from then on.
+        double roll_sum = 0, pitch_sum = 0, roll0 = 0, pitch0 = 0; int tilt_n = 0;
+        bool init = false;
+        const double t0 = std::chrono::duration<double>(next.time_since_epoch()).count();
+        while (base_est_running_) {
+            next += interval;
+            std::this_thread::sleep_until(next);
+            const auto now = std::chrono::steady_clock::now();
+            const double t = std::chrono::duration<double>(now.time_since_epoch()).count() - t0;
+            const double dt = std::chrono::duration<double>(now - last).count();
+            last = now;
+            double roll = 0, pitch = 0;
+            if (imu_mux_) {  // newest base IMU sample
+                auto& m = imu_mux_->imu_array[2];
+                const uint32_t esp = m.GetTimestamp();
+                if (esp != last_esp) {
+                    last_esp = esp;
+                    a_meas = -m.GetAccelZ();                         // forward = sensor -z
+                    r_meas = m.GetGyro()[1] * M_PI / 180.0;          // yaw rate = gyro about sensor +y (up)
+                    if (!init) { a_sum += a_meas; ++a_n; }
+                }
+                BaseTilt(m.GetNormalizedQuaternion(), kImuMount[2], roll, pitch);
+                if (!init) { roll_sum += roll; pitch_sum += pitch; ++tilt_n; }
+                roll -= roll0; pitch -= pitch0;
+            }
+            const base::Telemetry tel = base_.Odometry();
+            if (!init) {  // first 0.5 s: standing still, average the forward accel as the starting bias
+                if (t < 0.5 || !tel.valid) continue;
+                f.Init(a_n ? a_sum / a_n : 0.0);
+                if (tilt_n && base_level_at_start) { roll0 = roll_sum / tilt_n; pitch0 = pitch_sum / tilt_n; }
+                init = true;
+                last_pos = base::ForwardMeters(tel); last_pi = tel.pi_ms; last_pkt = tel.packets;
+                continue;
+            }
+            f.Predict(a_meas, r_meas, dt);
+            bool still = false;
+            if (tel.valid && tel.packets != last_pkt) {  // new wheel packet(s)
+                const double pos = base::ForwardMeters(tel);
+                if (tel.pi_ms > last_pi) v_wheel = (pos - last_pos) / ((tel.pi_ms - last_pi) / 1000.0);
+                last_pos = pos; last_pi = tel.pi_ms; last_pkt = tel.packets;
+                const bool cmd_zero = tel.pwm_left == 0 && tel.pwm_right == 0;
+                if (!cmd_zero || std::abs(v_wheel) > 0.01) still_since = t;
+                still = cmd_zero && t - still_since > 0.3;
+                f.UpdateWheelSpeed(v_wheel);
+                if (still) f.UpdateStill(r_meas);
+            } else {
+                still = base_out_.still;
+            }
+            std::lock_guard<std::mutex> l(base_state_mutex_);
+            base_out_ = {true, f.x(0), f.x(1), f.x(2), f.x(3), f.Accel(a_meas), r_meas - f.x(5), f.x(4), f.x(5),
+                         roll, pitch, v_wheel, still};
+        }
+    }
 
     // IMU joint angles (ImuJoints.hpp). Slots: 0 ARM (link 2), 1 WRIST (link 5), 2 BASE, 3 FOREARM (link 3).
     // Mountings base <- sensor at home. Measured 2026-12-13 (users/test/MOUNT_CALIBRATION_PROPOSAL.md:
@@ -196,6 +301,10 @@ private:
     // Dual Thread Variables
     std::thread io_thread_;
     std::atomic<bool> keep_running_{false};
+    std::atomic<bool> repower_request_{false};  // set by MoveAndWait, served by the IO thread
+    std::atomic<int> gripper_request_{-1};       // 0-100 to send (served by the IO thread), -1 = nothing
+    std::atomic<bool> gripper_init_request_{true};  // init the gripper once (0x38) when the IO thread starts
+    std::atomic<int> gripper_speed_{50};
 
     // Command State
     std::queue<MotorCommand> command_queue_;
@@ -229,6 +338,18 @@ private:
 			bool sent_command = false;
 
 			mycobot::Angles encoders;
+			if (gripper_init_request_.exchange(false)) {
+				robot_.InitGripper();
+				std::this_thread::sleep_for(std::chrono::milliseconds(100));
+			}
+			if (const int g = gripper_request_.exchange(-1); g >= 0) {
+				robot_.SetGripperValue(g, gripper_speed_);
+				std::this_thread::sleep_for(std::chrono::milliseconds(30));  // don't send the next request back-to-back
+			}
+			if (repower_request_.exchange(false)) {  // MoveAndWait: servos did not respond (only this thread uses the port)
+				robot_.PowerOn();
+				std::this_thread::sleep_for(std::chrono::milliseconds(500));
+			}
 			bool valid = robot_.GetAngles(encoders); // we read first
 			const auto read_time = std::chrono::steady_clock::now();
 			if (valid) {
@@ -285,7 +406,7 @@ private:
             }
             double max_err = 0.0;
             for (int i = 0; i < 6; i++) max_err = std::max(max_err, std::abs(local_target[i] - o.motor_deg[i]));
-            if (max_err <= 1.0) active_command_ = false;
+            if (max_err <= 1.5) active_command_ = false;  // same 1.5 deg as MoveAndWait (servos stop up to ~1.5 deg short)
         }
 
         // Forward kinematics on the link angles theta: where the arm really is
@@ -333,19 +454,44 @@ private:
     // of the target and the command is finished. Returns false on timeout.
     // Needed because SendAngleCommand() only queues the move: the IO thread sends the next queued
     // command every loop (50 ms) without waiting for the previous move to finish.
+    // 2026-12-14: resends the target every 2 s (the arm can drop a command, e.g. right after power-on), and if no
+    // joint has moved after 3 s asks the IO thread to send power-on again (PowerOn() returns silently even when the
+    // servos never confirm).
     bool MoveAndWait(const mycobot::Angles& target, int speed, double timeout_s) {
         SendAngleCommand(target, speed); // thread-safe queue instead of direct serial writes
         auto start_time = std::chrono::steady_clock::now();
+        auto last_send = start_time, there_since = start_time;
+        const mycobot::Angles enc0 = GetState().raw_encoders;
+        bool repowered = false;
+        double err0 = 0;  // how far from the target at the start
+        for (int i = 0; i < 6; ++i) err0 = std::max(err0, std::abs(enc0[i] - target[i]));
+        mycobot::Angles enc_prev = enc0;
+        auto still_since = start_time;
         while (std::chrono::steady_clock::now() - start_time < std::chrono::duration<double>(timeout_s)) {
             RobotState state = GetState();
-            bool there = true;
-            for (int i = 0; i < 6; ++i) {
-                if (std::abs(state.raw_encoders[i] - target[i]) > 1.5) { // 1.5 degree tolerance
-                    there = false;
-                    break;
-                }
+            const auto now = std::chrono::steady_clock::now();
+            double moved = 0;
+            for (int i = 0; i < 6; ++i) moved = std::max(moved, std::abs(state.raw_encoders[i] - enc0[i]));
+            // re-send power-on only if the arm was clearly away from the target and did not move (servos off)
+            if (!repowered && err0 > 5.0 && moved < 0.5 && now - start_time > std::chrono::seconds(3)) {
+                std::cerr << "Arm not moving 3 s after the command: sending power-on again." << std::endl;
+                repower_request_ = true;
+                repowered = true;
             }
-            if (there && !active_command_) return true;
+            if (now - last_send > std::chrono::seconds(2)) { SendAngleCommand(target, speed); last_send = now; }
+            // arrived = every encoder within 2.5 deg for 0.5 s, or every encoder within 5 deg and the arm has stopped
+            // (< 0.2 deg change) for 1 s. The servos park up to ~1.6 deg off (dead-band) and do not move for a
+            // smaller correction: with the old 1.5 deg check, Home() from home timed out (2026-12-14).
+            double err = 0, step = 0;
+            for (int i = 0; i < 6; ++i) {
+                err = std::max(err, std::abs(state.raw_encoders[i] - target[i]));
+                step = std::max(step, std::abs(state.raw_encoders[i] - enc_prev[i]));
+            }
+            if (step > 0.2) { still_since = now; enc_prev = state.raw_encoders; }
+            const bool there = err <= 2.5;
+            const bool stopped_near = err <= 5.0 && now - still_since > std::chrono::seconds(1);
+            if (!there) there_since = now;
+            if ((there && now - there_since > std::chrono::milliseconds(500)) || stopped_near) { active_command_ = false; return true; }
             std::this_thread::sleep_for(std::chrono::milliseconds(50));
         }
         return false;
@@ -495,6 +641,7 @@ public:
         }
 
         // 2. ARM
+        gripper_init_request_ = opt.init_gripper;
         if (opt.arm) {
             if (!robot_.Connect(arm_port, B1000000)) { // We connect through our MyCobotDirect api which mimcs allows us to set our own serial port
                 std::cerr << "Failed to connect to MyCobot on port " << arm_port << std::endl;
@@ -512,6 +659,8 @@ public:
                 if (base_.Odometry().valid) {
                     base_on_ = true;
                     std::cout << "Mobile base connected on " << opt.base_port << " (telemetry arriving)." << std::endl;
+                    base_est_running_ = true;  // base pose: wheels + base IMU (wheels + stops only if the IMUs are off)
+                    base_est_thread_ = std::thread(&RobotInterface::BaseEstimatorThread, this);
                 } else {
                     std::cerr << "BASE WARNING: no telemetry from the cart Pi on " << opt.base_port
                               << " (is 261214_serial_teleop running on the Pi?). Continuing without the base." << std::endl;
@@ -569,27 +718,41 @@ public:
     // Mobile base command, sent every 20 ms until changed: flags base::FORWARD / REVERSE / LEFT / RIGHT / BRAKE,
     // speed 0-100 % PWM (the cart is fast: keep it low). No effect if the base was not started.
     void SendBaseCommand(uint8_t flags, int speed_pct) { if (base_on_) base_.Set(flags, speed_pct); }
+    // Sets the base pose back to the origin (x = y = heading = 0) while keeping the learned biases: restart the thread.
+    void ResetBasePose() {
+        if (!base_est_running_) return;
+        base_est_running_ = false;
+        if (base_est_thread_.joinable()) base_est_thread_.join();
+        base_est_running_ = true;
+        base_est_thread_ = std::thread(&RobotInterface::BaseEstimatorThread, this);
+    }
     void BaseBrake() { if (base_on_) base_.Brake(); }
+    // Gripper: 0 = closed .. 100 = open (sent by the IO thread at its next cycle, <= 50 ms)
+    void SetGripper(int value, int speed = 50) { gripper_speed_ = speed; gripper_request_ = std::max(0, std::min(100, value)); }
     bool BaseConnected() const { return base_on_; }
     
-	void Home() {
+    // Moves to all-zero joint angles at `speed` (default 30 as before; the lab rule for tests is <= 10), then tares.
+	bool Home(int speed = 30) {
         if (!keep_running_) {
             std::cerr << "Robot is not running. Call Start() first." << std::endl;
-            return;
+            return false;
         }
 
         std::cout << "Sending robot to home position (0,0,0,0,0,0)..." << std::endl;
         mycobot::Angles zero_angles = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
         
-        if (MoveAndWait(zero_angles, 30, 15.0)) {
+        if (MoveAndWait(zero_angles, speed, speed >= 30 ? 15.0 : 45.0)) {
             std::cout << "Robot reached home. Taring IMUs." << std::endl;
             TareImusFromEncoders();
-        } else {
-            std::cerr << "Timeout waiting for robot to reach home position." << std::endl;
+            return true;
         }
+        std::cerr << "Timeout waiting for robot to reach home position." << std::endl;
+        return false;
     }
 
     void Stop() {
+        base_est_running_ = false;
+        if (base_est_thread_.joinable()) base_est_thread_.join();
         if (base_on_) { base_.Stop(); base_on_ = false; }  // brakes first, then closes the link
         if (keep_running_) {
             keep_running_ = false;
@@ -624,6 +787,26 @@ public:
             for (int k = 0; k < 4; ++k) s.base_counts[k] = t.quad[k];
             s.base_pwm_left = t.pwm_left; s.base_pwm_right = t.pwm_right;
             s.base_status = t.status; s.base_packets = t.packets; s.base_lost = t.lost;
+        }
+        s.ee_world_pos = s.cartesian_pos;
+        s.ee_world_orientation = s.cartesian_orientation;
+        BaseOut b;
+        { std::lock_guard<std::mutex> l(base_state_mutex_); b = base_out_; }
+        if (b.valid) {
+            s.base_state_valid = true;
+            s.base_pos = Eigen::Vector3d(b.x, b.y, 0.0);
+            s.base_orientation = Eigen::AngleAxisd(b.psi, Eigen::Vector3d::UnitZ()) *
+                                 Eigen::AngleAxisd(b.pitch, Eigen::Vector3d::UnitY()) *
+                                 Eigen::AngleAxisd(b.roll, Eigen::Vector3d::UnitX());
+            s.base_heading_deg = b.psi * 180.0 / M_PI; s.base_roll_deg = b.roll * 180.0 / M_PI; s.base_pitch_deg = b.pitch * 180.0 / M_PI;
+            s.base_speed = b.v;
+            s.base_velocity = Eigen::Vector3d(b.v * std::cos(b.psi), b.v * std::sin(b.psi), 0.0);
+            s.base_accel = b.a; s.base_yaw_rate_dps = b.r * 180.0 / M_PI;
+            s.base_accel_bias = b.ba; s.base_gyro_bias_dps = b.bg * 180.0 / M_PI;
+            s.base_still = b.still; s.base_wheel_speed = b.vw;
+            // end effector in the world: base pose * forward kinematics (arm base origin taken as the base point)
+            s.ee_world_pos = s.base_pos + s.base_orientation * s.cartesian_pos;
+            s.ee_world_orientation = (s.base_orientation * s.cartesian_orientation).normalized();
         }
         return s;
     }

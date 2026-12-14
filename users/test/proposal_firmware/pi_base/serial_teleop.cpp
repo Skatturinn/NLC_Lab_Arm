@@ -328,7 +328,8 @@ static void drive_loop(int serial_fd, std::vector<Motor>& motors) {
         fd_set rfds;
         FD_ZERO(&rfds);
         FD_SET(serial_fd, &rfds);
-        timeval tv{0, static_cast<suseconds_t>(LOOP_DT * 1e6)};
+        const double until_tx = std::max(0.001, last_tx + TELEMETRY_DT - now_seconds());  // ADDED: wake for telemetry
+        timeval tv{0, static_cast<suseconds_t>(std::min(LOOP_DT, until_tx) * 1e6)};
 
         int r = select(serial_fd + 1, &rfds, nullptr, nullptr, &tv);
         if (r < 0) {
@@ -445,7 +446,8 @@ static void drive_loop(int serial_fd, std::vector<Motor>& motors) {
 
         // ADDED: telemetry every 20 ms
         if (now - last_tx >= TELEMETRY_DT) {
-            last_tx = now;
+            // on a fixed 20 ms schedule (incoming commands wake this loop early; "last_tx = now" drifted to ~33 Hz)
+            last_tx = (now - last_tx > 5 * TELEMETRY_DT) ? now : last_tx + TELEMETRY_DT;
             send_telemetry(serial_fd, tx_seq++, left_cmd, right_cmd, timed_out, braking);
         }
     }

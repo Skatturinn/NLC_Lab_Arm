@@ -61,7 +61,25 @@ constexpr size_t kTelemetrySize = 59;
 constexpr double kCountsPerWheelTurn = 64.0 * 50.0;
 constexpr double kWheelDiameter = 0.1524;                                       // [m]
 constexpr double kMetersPerCount = M_PI * kWheelDiameter / kCountsPerWheelTurn; // 0.150 mm
-constexpr double kTrack = 0.2921, kWheelbase = 0.1143;                          // left-right, front-back [m]
+constexpr double kTrack = 0.2921, kWheelbase = 0.1143;
+constexpr int kBackRight = 0, kBackLeft = 1;   // Telemetry::quad index of the two working encoders (map below)
+// cart forward distance [m] from the back wheels: back left counts + on forward, back right counts -
+inline double ForwardMeters(const Telemetry& t) {
+    return (t.quad[kBackLeft] - t.quad[kBackRight]) / 2.0 * kMetersPerCount;
+}
+// Wheel map, measured 2026-12-14 with 261214_wheel_id (one motor pulsed at a time, cart in the air; Pi pins BCM).
+// "forward" = the Pi's forward direction for that motor's side.
+//   motor (teleop label)   PWM / DIR pins   encoder pair (A,B)   wheel (seen)   count on forward
+//   BACK RIGHT             GPIO19 / 26      (5,6)   quad[0]      back right     negative
+//   BACK LEFT              GPIO13 / 22      (17,27) quad[1]      back left      positive
+//   FRONT RIGHT            GPIO12 / 16      (20,21) quad[2]      front right    FAULTY: wheel turned visibly but
+//                                                                               only 4-8 counts (should be hundreds):
+//                                                                               encoder loses pulses (wire / supply)
+//   FRONT LEFT             GPIO18 / 25      (23,24) quad[3]      front left     DEAD: wheel turned at 18 % but
+//                                                                               0 edges; also hums without turning
+//                                                                               at 12 % in the air (stiffer motor?)
+// Usable odometry today: back right (5,6) and back left (17,27) only. Left and right encoders count with
+// opposite signs on "forward": forward speed = (quad[1] - quad[0]) / 2 * kMetersPerCount.                          // left-right, front-back [m]
 inline uint32_t GetU32(const uint8_t* p) { return uint32_t(p[0]) | uint32_t(p[1]) << 8 | uint32_t(p[2]) << 16 | uint32_t(p[3]) << 24; }
 
 class BaseInterface {
@@ -152,7 +170,9 @@ private:
             }
             const uint8_t* p = rx_.data();
             std::lock_guard<std::mutex> l(m_);
-            if (tel_.valid) tel_.lost += uint8_t(p[2] - tel_.seq - 1);
+            // the first 25 packets (0.5 s) may be a backlog the Pi's USB driver queued before we opened the port:
+            // sequence gaps there are old data, not loss
+            if (tel_.valid && tel_.packets >= 25) tel_.lost += uint8_t(p[2] - tel_.seq - 1);
             tel_.valid = true;
             tel_.seq = p[2];
             tel_.pi_ms = GetU32(p + 3);

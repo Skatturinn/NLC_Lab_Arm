@@ -1,0 +1,20 @@
+TODO (NLC Lab Arm + mobile base)
+
+[ ] Mobile base: fix the two front wheel encoders (found 2026-12-14 with 261214_wheel_id, cart in the air)
+    - FRONT LEFT, encoder pair GPIO (23,24): DEAD, 0 edges while the wheel turned.
+      Check blue (Vcc, ~3.17 V) and green (GND) at the motor, and that yellow (A) / white (B) reach GPIO 23 / 24 (BCM).
+    - FRONT RIGHT, encoder pair GPIO (20,21): loses almost all pulses (4-8 counts for a visible turn, should be
+      hundreds). Likely a loose signal wire or a poor Vcc / GND contact.
+    - FRONT LEFT motor (PWM GPIO18, DIR GPIO25) hums without turning at 8 % and 12 % even in the air (the back
+      right turns at 12 %); it turns at 18 %. Check whether that wheel is stiff by hand (binding / gearbox).
+    - Encoder Vcc is 3.17 V, below Pololu's 3.5 V minimum: may contribute. Consider 5 V + a divider to 3.3 V
+      on A/B (and PI_PUD_OFF) if the wiring checks out.
+    - Until fixed, odometry uses the back wheels only: (5,6) back right, (17,27) back left
+      (map: proposal_headers/BaseInterface.hpp). Recheck all four with 261214_wheel_id after the fix.
+
+[ ] Mobile base: turning in place (later, with the team)
+    - 2026-12-14 base_turn_test: LEFT at 15 % PWM (left side -15, right +15) moved the wheels only 11-15 counts in
+      4 s: the skid-steer cart did not turn. Turning needs high speed, one side forward and the other back
+      (serial_teleop already drives the sides opposite for LEFT / RIGHT; it needs much more PWM, and the front
+      left motor is the weakest). Re-test with build/base_turn_test at higher speed (its cap is 20 %: raise it).
+    - Until then ee_teleop moves the base forward / back only (WholeBodyIK base_forward_only; --base-turn = old).

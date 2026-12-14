@@ -1,0 +1,94 @@
+Keystrokes of the video run (ee_teleop, 2026-12-14 08:27), 344 s, 1578 key cycles.
+Held keys are collapsed: "x N" = held for N cycles of 0.1 s. Capital = big step (5x).
+
+  start [s]   end [s]   key  held      action
+       1.3       1.3    w   x1     forward
+       2.0      17.2    w   x153   forward
+      35.6      35.6    s   x1     back
+      36.2      68.4    s   x323   back
+     108.7     108.7    h   x1     ARM HOME
+     121.1     121.1    j   x1     yaw left
+     121.7     125.6    j   x40    yaw left
+     126.9     126.9    a   x1     left
+     127.5     133.6    a   x62    left
+     134.1     134.1    l   x1     yaw right
+     135.1     135.1    l   x1     yaw right
+     135.4     136.0    l   x5     yaw right
+     137.1     137.1    i   x1     pitch down
+     137.8     139.9    i   x22    pitch down
+     141.0     141.0    q   x1     down
+     141.6     145.5    q   x40    down
+     146.5     146.5    k   x1     pitch up
+     147.1     147.2    k   x2     pitch up
+     147.4     147.4    q   x1     down
+     148.3     148.3    a   x1     left
+     148.9     150.7    a   x19    left
+     153.2     153.2    s   x1     back
+     153.6     153.6    s   x1     back
+     154.2     154.2    s   x1     back
+     154.6     154.6    s   x1     back
+     155.2     155.7    s   x6     back
+     158.1     158.1    d   x1     right
+     158.8     159.7    d   x10    right
+     161.3     161.3    q   x1     down
+     161.9     163.4    q   x16    down
+     165.1     166.0    e   x5     up
+     166.6     168.1    e   x16    up
+     168.8     168.8    h   x1     ARM HOME
+     182.6     182.6    j   x1     yaw left
+     183.3     188.3    j   x50    yaw left
+     190.6     190.6    h   x1     ARM HOME
+     199.0     199.0    j   x1     yaw left
+     199.6     202.8    j   x33    yaw left
+     204.8     204.8    a   x1     left
+     205.4     212.5    a   x72    left
+     213.6     213.6    i   x1     pitch down
+     214.2     215.8    i   x17    pitch down
+     216.1     216.1    q   x1     down
+     216.7     219.0    q   x24    down
+     219.2     219.2    a   x1     left
+     219.8     221.6    a   x19    left
+     224.3     224.3    s   x1     back
+     224.7     224.9    s   x2     back
+     225.4     225.4    s   x1     back
+     226.0     226.0    s   x1     back
+     226.2     226.2    q   x1     down
+     226.8     228.6    q   x19    down
+     229.5     229.5    q   x1     down
+     230.0     230.0    i   x1     pitch down
+     230.6     230.8    i   x2     pitch down
+     231.3     232.1    i   x5     pitch down
+     232.5     232.5    q   x1     down
+     233.1     234.1    q   x11    down
+     235.0     235.0    s   x1     back
+     235.3     235.3    s   x1     back
+     236.5     236.5    q   x1     down
+     237.1     237.4    q   x4     down
+     239.1     239.4    e   x2     up
+     239.7     239.7    e   x1     up
+     242.2     242.2    g   x1     CLAW CLOSE
+     244.2     244.2    h   x1     ARM HOME
+     249.4     249.4    w   x1     forward
+     250.1     269.6    w   x196   forward
+     269.7     269.7    	   x1     	
+     271.5     271.5    h   x1     ARM HOME
+     279.7     279.7    l   x1     yaw right
+     280.3     283.5    l   x33    yaw right
+     284.8     284.8    l   x1     yaw right
+     286.4     286.4    d   x1     right
+     287.0     293.0    d   x61    right
+     293.4     293.4    i   x1     pitch down
+     294.0     296.3    i   x24    pitch down
+     298.8     298.8    d   x1     right
+     299.5     300.2    d   x8     right
+     300.7     300.7    d   x1     right
+     301.3     302.1    d   x9     right
+     302.2     302.2    q   x1     down
+     302.8     305.4    q   x27    down
+     306.0     306.0    q   x1     down
+     306.6     307.3    q   x8     down
+     310.3     310.3    r   x1     CLAW OPEN
+     312.5     312.5    h   x1     ARM HOME
+     317.1     317.1    s   x1     back
+     317.7     335.6    s   x179   back
+     337.7     337.7    h   x1     ARM HOME

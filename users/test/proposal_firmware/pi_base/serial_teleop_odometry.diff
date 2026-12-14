@@ -1,5 +1,5 @@
 --- serial_teleop_original.cpp	2026-12-14 03:23:12.812538703 -0500
-+++ serial_teleop.cpp	2026-12-14 03:40:18.943532487 -0500
++++ serial_teleop.cpp	2026-12-14 04:48:07.603911084 -0500
 @@ -14,6 +14,20 @@
   *   [3] Speed  0 - 100 (PWM duty %)
   *   [4] CRC-8  CRC-8 (poly 0x31, init 0x00) over bytes [0..3]
@@ -88,7 +88,7 @@
      }
      std::vector<Motor> motors;
      motors.emplace_back("BACK RIGHT", BR_PWM, BR_DIR, 'R');
-@@ -258,6 +321,8 @@
+@@ -258,12 +321,15 @@
      double right_cmd = 0.0;
      double prev = now_seconds();
      bool was_timed_out = false;
@@ -97,20 +97,29 @@
  
      while (!g_stop) {
          fd_set rfds;
-@@ -377,6 +442,12 @@
+         FD_ZERO(&rfds);
+         FD_SET(serial_fd, &rfds);
+-        timeval tv{0, static_cast<suseconds_t>(LOOP_DT * 1e6)};
++        const double until_tx = std::max(0.001, last_tx + TELEMETRY_DT - now_seconds());  // ADDED: wake for telemetry
++        timeval tv{0, static_cast<suseconds_t>(std::min(LOOP_DT, until_tx) * 1e6)};
+ 
+         int r = select(serial_fd + 1, &rfds, nullptr, nullptr, &tv);
+         if (r < 0) {
+@@ -377,6 +443,13 @@
          for (auto& m : motors) {
              m.set_signed(m.side() == 'L' ? left_cmd : right_cmd);
          }
 +
 +        // ADDED: telemetry every 20 ms
 +        if (now - last_tx >= TELEMETRY_DT) {
-+            last_tx = now;
++            // on a fixed 20 ms schedule (incoming commands wake this loop early; "last_tx = now" drifted to ~33 Hz)
++            last_tx = (now - last_tx > 5 * TELEMETRY_DT) ? now : last_tx + TELEMETRY_DT;
 +            send_telemetry(serial_fd, tx_seq++, left_cmd, right_cmd, timed_out, braking);
 +        }
      }
  }
  
-@@ -422,6 +493,7 @@
+@@ -422,6 +495,7 @@
      }
  
      if (serial_fd >= 0) close(serial_fd);

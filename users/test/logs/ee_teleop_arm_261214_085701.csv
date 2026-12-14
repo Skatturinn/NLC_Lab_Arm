@@ -1,0 +1,1 @@
+t,key,sp_x,sp_y,sp_z,sp_qw,sp_qx,sp_qy,sp_qz,ee_x,ee_y,ee_z,ee_qw,ee_qx,ee_qy,ee_qz,ik_ok,ik_pos_err_mm,ik_rot_err_deg,clearance_mm,base_dx,base_dy,base_dpsi_deg,qik1,qik2,qik3,qik4,qik5,qik6,q1,q2,q3,q4,q5,q6,cmd1,cmd2,cmd3,cmd4,cmd5,cmd6,base_x,base_y,base_psi_deg,base_flags,base_pwm,v_base_cmd,reach_excess
